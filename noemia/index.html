@@ -2,653 +2,535 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noemia Galduroz Advocacia | Advocacia Trabalhista Empresarial em Sorocaba e Votorantim</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noemia Galduroz Advocacia</title>
 <meta name="description" content="Advocacia Trabalhista Empresarial em Sorocaba, Votorantim e região. Atuação preventiva, advocacia contenciosa, LGPD trabalhista, compliance trabalhista, treinamentos e cursos.">
-<meta name="theme-color" content="#070b14">
+<meta name="theme-color" content="#0b1f4b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* =========================================================
-   CONFIGURAÇÃO RÁPIDA: cores principais
-   ========================================================= */
-:root{
-  --bg:#070b14;
-  --bg-2:#0b1120;
-  --panel:rgba(255,255,255,.035);
-  --panel-2:rgba(255,255,255,.06);
-  --line:rgba(255,255,255,.08);
-  --line-2:rgba(255,255,255,.14);
-  --text:#e9edf5;
-  --muted:#93a0b8;
-  --gold:#d4b26a;
-  --gold-2:#f1dca4;
-  --cyan:#5ee6ff;
-  --radius:20px;
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
+@property --bg{syntax:'<color>';inherits:true;initial-value:#0b1f4b}
+@property --fg{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --mut{syntax:'<color>';inherits:true;initial-value:#b9c4e0}
+@property --line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.16)}
+@property --acc{syntax:'<color>';inherits:true;initial-value:#e0115f}
+
+:root{color-scheme:light dark;
+  --blue:light-dark(#0b1f4b,#0a1736);
+  --paper:light-dark(#ffffff,#070f26);
+  --ink:light-dark(#0b1f4b,#e9edf7);
+  --magenta:light-dark(#e0115f,#ff3d82);
+  --panel:light-dark(#ffffff,#0f1d42);
+  --panel-ink:light-dark(#0b1f4b,#e9edf7);
+  --panel-mut:light-dark(#55627f,#9aa6c4);
+  --panel-line:light-dark(#e3e7f0,rgba(255,255,255,.1));
+  --display:'Red Hat Display',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --text:'Red Hat Text',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gut:max(5vw,16px);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{background:var(--blue);scroll-padding-top:80px}
+body{
+  --bg:var(--blue);--fg:#fff;--mut:#b9c4e0;--line:rgba(255,255,255,.16);--acc:var(--magenta);
+  background:var(--bg);color:var(--fg);font:17px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased;
+  transition:--bg .8s ease,--fg .8s ease,--mut .8s ease,--line .8s ease,--acc .8s ease}
+body[data-tone=paper]{--bg:var(--paper);--fg:var(--ink);--mut:light-dark(#4f5d7d,#9aa6c4);--line:light-dark(rgba(11,31,75,.14),rgba(255,255,255,.12))}
+body[data-tone=accent]{--bg:light-dark(#e0115f,#9e0c44);--fg:#fff;--mut:#ffd6e5;--line:rgba(255,255,255,.3);--acc:#fff}
 a{color:inherit;text-decoration:none}
-img,svg,canvas{display:block}
-::selection{background:var(--gold);color:#111}
-.container{width:min(1200px,92vw);margin-inline:auto}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(34px,4.4vw,56px)}
+h3{font-size:clamp(28px,3.2vw,44px)}
+p{max-width:62ch}
+.mut{color:var(--mut)}
+.band{padding:clamp(72px,10vw,140px) var(--gut);position:relative;z-index:1}
+.wrap{max-width:1240px;margin-inline:auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 
-/* fundo: grade sutil + brilho */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);opacity:.5}
-.cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;
-  background:radial-gradient(circle,rgba(212,178,106,.10),transparent 60%);transform:translate(-50%,-50%);transition:opacity .3s;opacity:0}
-main,header,footer{position:relative;z-index:2}
+/* canvas de partículas e cursor */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.has-cursor,.has-cursor a,.has-cursor button,.has-cursor summary{cursor:none}
+.has-cursor input,.has-cursor textarea,.has-cursor select{cursor:auto}
+.cur{position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none}
+.has-cursor .cur{display:block}
+.cur i{position:absolute;left:0;top:0;border-radius:50%}
+.cur .dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--acc)}
+.cur .ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid var(--fg);opacity:.5;display:grid;place-items:center;transition:width .3s,height .3s,margin .3s,opacity .3s,background .3s}
+.cur .ring span{font:600 13px var(--text);color:#fff;opacity:0;transition:opacity .2s;font-style:normal}
+.cur.big .ring{width:64px;height:64px;margin:-32px 0 0 -32px;opacity:.9}
+.cur.lab .ring{width:84px;height:84px;margin:-42px 0 0 -42px;opacity:1;background:var(--acc);border-color:transparent}
+.cur.lab .ring span{opacity:1}
 
-/* barra de progresso */
-.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;background:linear-gradient(90deg,var(--gold),var(--cyan))}
+/* topo */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--gut);transition:translate .4s ease,background .4s}
+.top.hide{translate:0 -110%}
+.top.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:19px;line-height:1.1}
+.logo b{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:15px;letter-spacing:.02em;flex:none}
+body[data-tone=accent] .logo b{color:#e0115f}
+.logo small{display:block;font:500 13px var(--text);color:var(--mut)}
+.links{display:flex;gap:4px;list-style:none}
+.links a{display:block;padding:10px 14px;border-radius:99px;font-size:15px;color:var(--mut);transition:color .2s,background .2s}
+.links a:hover{color:var(--fg);background:var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;font:600 16px var(--text);border:1px solid transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .25s ease-out}
+.btn svg{width:18px;height:18px;flex:none}
+.pri{background:var(--acc);color:#fff}
+body[data-tone=accent] .pri{color:#e0115f}
+.pri:hover{background:color-mix(in srgb,var(--acc) 85%,#000)}
+.sec{border-color:var(--line);color:var(--fg)}
+.sec:hover{border-color:var(--fg)}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--fg);font-size:20px}
 
-/* ---------- NAV ---------- */
-.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1200px,94vw);z-index:50;
-  display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 22px;border-radius:999px;
-  background:rgba(10,15,28,.55);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
-  border:1px solid var(--line);transition:background .3s,border-color .3s}
-.nav.scrolled{background:rgba(10,15,28,.85);border-color:var(--line-2)}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);
-  font-family:var(--serif);font-size:22px;color:var(--gold);font-style:italic}
-.brand-name{font-family:var(--serif);font-size:20px;letter-spacing:.3px;line-height:1.1}
-.brand-name small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-.nav-links{display:flex;gap:4px;list-style:none}
-.nav-links a{font-size:14px;color:var(--muted);padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
-.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--panel-2)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:500;font-size:14px;
-  cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .3s,background .3s;font-family:var(--sans)}
-.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#14110a;box-shadow:0 8px 30px -8px rgba(212,178,106,.6)}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(212,178,106,.8)}
-.btn-ghost{border-color:var(--line-2);color:var(--text);background:var(--panel)}
-.btn-ghost:hover{border-color:var(--gold);transform:translateY(-2px)}
-.btn svg{width:16px;height:16px}
-.menu-toggle{display:none;background:none;border:1px solid var(--line-2);color:var(--text);width:42px;height:42px;border-radius:50%;cursor:pointer}
+/* menu móvel */
+.sheet{position:fixed;inset:0;z-index:60;background:var(--blue);color:#fff;padding:100px var(--gut) 40px;display:flex;flex-direction:column;gap:6px;clip-path:circle(0 at calc(100% - 40px) 40px);visibility:hidden;transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.sheet.open{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible;transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.sheet a{font:700 clamp(32px,9vw,48px)/1.2 var(--display)}
+.sheet .x{position:absolute;top:18px;right:var(--gut);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:22px}
 
-/* ---------- HERO ---------- */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:140px 0 80px;overflow:hidden}
-#net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:200px;background:linear-gradient(transparent,var(--bg));z-index:1}
-.hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .9fr;gap:60px;align-items:center}
-.tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
-  color:var(--gold-2);padding:8px 14px;border-radius:999px;border:1px solid rgba(212,178,106,.3);background:rgba(212,178,106,.06)}
-.dot{width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
-h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-1px;margin:26px 0 24px}
-h1 em{font-style:italic;background:linear-gradient(120deg,var(--gold-2),var(--gold) 40%,#fff 60%,var(--gold));background-size:250% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:-250% 0}}
-.typed-line{font-family:var(--mono);font-size:15px;color:var(--muted);min-height:26px;margin-bottom:34px}
-.typed-line b{color:var(--cyan);font-weight:400}
-.caret{display:inline-block;width:8px;height:17px;background:var(--cyan);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lead{font-size:18px;color:var(--muted);max-width:560px;margin-bottom:36px}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+/* trilho lateral */
+.rail{position:fixed;right:22px;top:50%;translate:0 -50%;z-index:40;display:flex;flex-direction:column;gap:14px;list-style:none}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:13px;color:var(--mut)}
+.rail a span{opacity:0;translate:8px 0;transition:.3s}
+.rail a i{width:8px;height:8px;border-radius:50%;border:1px solid var(--mut);transition:.3s}
+.rail a:hover span{opacity:1;translate:0 0}
+.rail a.on{color:var(--fg)}
+.rail a.on i{background:var(--acc);border-color:var(--acc);scale:1.4}
 
-/* cartão "terminal" do hero */
-.hero-card{position:relative;border-radius:24px;padding:28px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
-  border:1px solid var(--line-2);backdrop-filter:blur(12px);box-shadow:0 40px 80px -30px rgba(0,0,0,.8);transform-style:preserve-3d;transition:transform .2s ease-out}
-.hero-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
-  background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--gold) 80%,var(--cyan) 90%,transparent);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
-@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes spin{to{--a:360deg}}
-.win-bar{display:flex;gap:7px;margin-bottom:22px}
-.win-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.win-bar i:nth-child(2){background:#febc2e}.win-bar i:nth-child(3){background:#28c840}
-.hc-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line-2);font-size:14px}
-.hc-row:last-of-type{border-bottom:0}
-.hc-row span:first-child{color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.5px}
-.hc-ok{color:#3ddc97;font-family:var(--mono);font-size:12px}
-.hc-foot{margin-top:18px;padding:16px;border-radius:14px;background:rgba(94,230,255,.06);border:1px solid rgba(94,230,255,.2);font-size:13px;color:#bfefff;display:flex;gap:12px;align-items:center}
-.hc-foot svg{flex:none;width:22px;height:22px;color:var(--cyan)}
-.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
-.scroll-hint i{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:drop 2s infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* início */
+.hero{min-height:100svh;display:grid;align-items:center;padding-top:110px}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.kick{font-weight:500;color:var(--mut);display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.18)}
+.hero h1{font-size:clamp(46px,7.2vw,104px);font-weight:800;letter-spacing:-.035em;line-height:.98}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 span b{display:block;font-weight:inherit;animation:up 1.1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span:nth-child(2) b{animation-delay:.12s}.hero h1 span:nth-child(3) b{animation-delay:.24s}
+@keyframes up{from{transform:translateY(105%)}}
+.lede{font-size:clamp(19px,1.7vw,23px);color:var(--mut);margin:28px 0 38px;max-width:30ch;animation:fade 1s .5s both}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;animation:fade 1s .7s both}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}}
+.stage{aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
+.hero-foot{position:absolute;left:var(--gut);right:var(--gut);bottom:28px;display:flex;justify-content:space-between;gap:20px;font-size:15px;color:var(--mut);flex-wrap:wrap}
+.hero-foot .cue{display:flex;align-items:center;gap:10px}
+.hero-foot .cue i{width:22px;height:34px;border:1.5px solid var(--mut);border-radius:12px;position:relative}
+.hero-foot .cue i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--fg);translate:-50% 0;animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(10px);opacity:0}}
 
-/* ---------- MARQUEE ---------- */
-.marquee{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;background:var(--bg-2)}
-.marquee-track{display:flex;gap:56px;width:max-content;animation:marq 40s linear infinite}
-.marquee span{font-family:var(--serif);font-size:28px;font-style:italic;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:56px}
-.marquee span::after{content:"✦";font-style:normal;font-size:14px;color:var(--gold)}
-@keyframes marq{to{transform:translateX(-50%)}}
+/* seções fixadas */
+.pin{position:relative;z-index:1;height:calc(var(--len,2) * 100vh)}
+.pin>.stick{position:sticky;top:0;height:100vh;display:grid;align-items:center;padding:90px var(--gut) 40px;overflow:hidden}
 
-/* ---------- SEÇÕES ---------- */
-section{padding:130px 0}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
-h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.6vw,62px);line-height:1.05;letter-spacing:-.5px}
-h2 em{color:var(--gold);font-style:italic}
-.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
-.section-head p{max-width:440px;color:var(--muted)}
+/* manifesto */
+.words{font:700 clamp(30px,4.6vw,66px)/1.12 var(--display);letter-spacing:-.025em;max-width:22ch;margin-inline:auto}
+.words em{font-style:normal}
+.words .w{opacity:.2;transition:opacity .35s}
+.words .w.on{opacity:1}
+.words .w.hi.on{color:var(--acc)}
 
-/* reveal */
-.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+/* faixa em movimento */
+.marq{position:relative;z-index:1;overflow:hidden;padding:26px 0;border-block:1px solid var(--line)}
+.marq div{display:flex;width:max-content;will-change:transform}
+.marq span{font:700 clamp(30px,4vw,56px)/1 var(--display);letter-spacing:-.02em;padding-right:.9em;white-space:nowrap;display:flex;align-items:center;gap:.9em}
+.marq span::after{content:"";width:.3em;height:.3em;border-radius:50%;background:var(--acc)}
 
-/* ---------- SOBRE ---------- */
-.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
-.portrait{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--line-2);
-  background:radial-gradient(circle at 30% 20%,rgba(212,178,106,.25),transparent 55%),radial-gradient(circle at 80% 90%,rgba(94,230,255,.15),transparent 50%),#0d1426}
-.portrait img{width:100%;height:100%;object-fit:cover}
-.portrait .mono{position:absolute;inset:0;display:grid;place-items:center}
-.portrait .mono span{font-family:var(--serif);font-style:italic;font-size:170px;color:rgba(212,178,106,.85);line-height:1}
-.orbit{position:absolute;border:1px dashed rgba(212,178,106,.35);border-radius:50%;left:50%;top:50%;translate:-50% -50%;animation:rot 30s linear infinite}
-.orbit::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
-.o1{width:62%;aspect-ratio:1}.o2{width:88%;aspect-ratio:1;animation-duration:50s;animation-direction:reverse}
-@keyframes rot{to{rotate:360deg}}
-.badge-float{position:absolute;bottom:22px;left:22px;right:22px;padding:16px 18px;border-radius:16px;background:rgba(7,11,20,.7);backdrop-filter:blur(10px);border:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center}
-.badge-float b{font-family:var(--serif);font-size:22px;font-weight:500}
-.badge-float small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px}
-.about-text p{color:var(--muted);margin:20px 0;font-size:17px}
-.about-text p strong{color:var(--text);font-weight:500}
-.quote{font-family:var(--serif);font-size:26px;font-style:italic;line-height:1.35;border-left:2px solid var(--gold);padding-left:24px;margin:34px 0;color:var(--text)}
-.timeline{margin-top:40px;display:grid;gap:0}
-.tl{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
-.tl b{font-family:var(--mono);font-weight:400;color:var(--gold);font-size:13px}
-.tl span{color:var(--muted);font-size:15px}
+/* áreas: rolagem horizontal */
+.hz{position:relative;z-index:1}
+.hz .stick{display:grid;grid-template-rows:auto minmax(0,1fr);padding:104px 0 32px}
+.hz-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;padding:0 var(--gut) 18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mut);font:500 15px var(--text);transition:.25s;cursor:pointer}
+.tabs button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.meter{flex:1 0 100%;height:2px;background:var(--line);position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;width:0;background:var(--acc)}
+.track{display:flex;width:calc(var(--n) * 100%);height:100%;will-change:transform}
+.panel{flex:0 0 calc(100% / var(--n));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:20px var(--gut)}
+.panel .tag{display:inline-block;font-size:15px;font-weight:600;color:var(--acc);margin-bottom:14px}
+.panel h3{margin-bottom:20px;max-width:16ch;transition:color .4s}
+.panel p{color:var(--mut);font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none}
+.chips li{padding:9px 16px;border-radius:99px;border:1px solid var(--line);font-size:15px}
+.panel .stage{max-width:min(440px,52vh)}
+.panel.hl h3{color:var(--acc)}
 
-/* ---------- NÚMEROS ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
-.stat{padding:40px 30px;border-right:1px solid var(--line);position:relative}
-.stat:last-child{border-right:0}
-.stat .num{font-family:var(--serif);font-size:64px;line-height:1;font-weight:500}
-.stat .num sup{font-size:28px;color:var(--gold);vertical-align:top;margin-left:2px}
-.stat p{font-size:14px;color:var(--muted);margin-top:10px}
-.stat .mini{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;display:block}
+/* duas frentes */
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;max-width:1240px;margin-inline:auto;width:100%}
+.fr h2{margin-bottom:34px}
+.front{padding:22px 0 22px 28px;border-left:2px solid var(--line);opacity:.35;transition:opacity .5s,border-color .5s}
+.front.on{opacity:1;border-color:var(--acc)}
+.front h3{font-size:clamp(26px,2.6vw,36px);margin-bottom:10px}
+.front p{color:var(--mut)}
+.fr .stage{max-width:min(440px,56vh)}
 
-/* ---------- SERVIÇOS ---------- */
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.svc{position:relative;padding:34px 30px 30px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);overflow:hidden;cursor:pointer;
-  transition:border-color .3s,transform .3s;scroll-margin-top:120px}
-.svc::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(212,178,106,.14),transparent 45%)}
-.svc:hover{border-color:rgba(212,178,106,.35);transform:translateY(-4px)}
-.svc:hover::before{opacity:1}
-.svc.target{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,178,106,.15)}
-.svc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
-.svc-icon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(212,178,106,.18),rgba(94,230,255,.06));border:1px solid rgba(212,178,106,.25)}
-.svc-icon svg{width:26px;height:26px;stroke:var(--gold-2);fill:none;stroke-width:1.5}
-.svc-num{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.svc h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;margin-bottom:12px}
-.svc p{font-size:15px;color:var(--muted)}
-.svc ul{list-style:none;margin-top:0;max-height:0;overflow:hidden;transition:max-height .5s ease,margin .5s}
-.svc.open ul{max-height:260px;margin-top:18px}
-.svc li{font-size:14px;padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px;color:#c8d0df}
-.svc li::before{content:"→";color:var(--gold)}
-.svc-more{margin-top:22px;font-family:var(--mono);font-size:12px;color:var(--gold);display:flex;align-items:center;gap:8px}
-.svc-more i{display:inline-block;transition:transform .3s;font-style:normal}
-.svc.open .svc-more i{transform:rotate(45deg)}
-.svc.feature{grid-column:span 2;background:linear-gradient(135deg,rgba(94,230,255,.06),rgba(212,178,106,.05));}
-.svc.feature .chip{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;padding:5px 10px;border-radius:999px;border:1px solid rgba(94,230,255,.4);color:var(--cyan);margin-bottom:12px}
+/* sobre */
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.split .stage{max-width:500px}
+.about p{font-size:19px;color:var(--mut);margin-top:22px}
+.about p strong{color:var(--fg);font-weight:600}
+.pillars{list-style:none;margin:34px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.pillars li{padding:16px 0;border-top:1px solid var(--line)}
+.pillars b{display:block;font-family:var(--display);font-size:21px}
+.pillars span{font-size:15px;color:var(--mut)}
 
-/* ---------- SIMULADOR ---------- */
-.sim{background:var(--bg-2);border-block:1px solid var(--line)}
-.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.panel{border-radius:24px;border:1px solid var(--line-2);background:var(--panel);padding:34px}
-.field{margin-bottom:20px}
-.field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.field input,.field select,.field textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line-2);background:rgba(0,0,0,.25);color:var(--text);
-  font-family:var(--sans);font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,178,106,.12)}
-.field select option{background:#0b1120}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.check{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer;margin-bottom:12px}
-.check input{accent-color:var(--gold);width:18px;height:18px}
-.result-total{font-family:var(--serif);font-size:clamp(44px,5vw,64px);font-weight:500;line-height:1;margin:8px 0 6px}
-.result-total small{font-size:22px;color:var(--gold)}
-.res-list{margin-top:26px}
-.res{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
-.res span:last-child{font-family:var(--mono);color:var(--text)}
-.res span:first-child{color:var(--muted)}
-.bar{grid-column:1/-1;height:4px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.disclaimer{margin-top:22px;font-size:12px;color:var(--muted);padding:14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px dashed var(--line-2)}
+/* faixa magenta */
+.years .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.years p{font-size:19px;margin-top:20px;color:var(--mut)}
 
-/* ---------- PROCESSO ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
-.steps::before{content:"";position:absolute;top:30px;left:30px;right:30px;height:1px;background:var(--line-2)}
-.steps .line-fill{position:absolute;top:30px;left:30px;height:1px;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width 2s ease}
-.steps.in .line-fill{width:calc(100% - 60px)}
-.step{position:relative}
-.step-dot{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--gold);font-family:var(--mono);color:var(--gold);margin-bottom:26px;position:relative;z-index:1}
-.step h4{font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:8px}
-.step p{font-size:15px;color:var(--muted)}
+/* diagnóstico */
+.diag-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 30px;flex-wrap:wrap;margin-bottom:48px}
+.diag-head h2{max-width:14ch}
+.diag-head p{color:var(--mut);max-width:42ch}
+.diag{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px}
+.card{background:var(--panel);color:var(--panel-ink);border-radius:28px;padding:clamp(24px,3.4vw,44px);box-shadow:0 30px 80px -40px rgba(0,0,0,.5)}
+.q-top{display:flex;justify-content:space-between;font-size:15px;color:var(--panel-mut);margin-bottom:12px}
+.q-bar{height:6px;border-radius:6px;background:var(--panel-line);overflow:hidden;margin-bottom:34px}
+.q-bar i{display:block;height:100%;width:0;background:var(--magenta);border-radius:6px;transition:width .5s ease}
+.q-area{font-size:15px;font-weight:600;color:var(--magenta);margin-bottom:10px}
+.q-text{font:700 clamp(24px,2.4vw,32px)/1.2 var(--display);min-height:3.6em;transition:opacity .25s,transform .25s}
+.q-text.out{opacity:0;transform:translateX(-16px)}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.ans{min-height:64px;border-radius:16px;border:1.5px solid var(--panel-line);background:none;color:var(--panel-ink);font:600 17px var(--text);cursor:pointer;transition:.2s}
+.ans:hover{border-color:var(--magenta);background:color-mix(in srgb,var(--magenta) 8%,transparent)}
+.ans:disabled{opacity:.35;pointer-events:none}
+.q-nav{display:flex;justify-content:space-between;margin-top:20px}
+.lnk{background:none;border:0;color:var(--panel-mut);font:500 15px var(--text);min-height:44px;cursor:pointer}
+.lnk:hover{color:var(--magenta)}
+.lnk:disabled{opacity:.3}
+.gauge-card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.gauge-card h3{font:500 18px var(--text);color:var(--panel-mut);letter-spacing:0}
+.gauge{width:100%;max-width:300px;margin-top:14px}
+#gVal{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1)}
+.g-num{font:800 64px/1 var(--display);margin-top:-64px;color:var(--panel-ink)}
+.g-num small{font-size:26px;color:var(--panel-mut)}
+.g-lab{font-weight:600;margin-top:8px;color:var(--panel-mut)}
+.recs{width:100%;text-align:left;margin-top:20px}
+.rec{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--panel-line);font-size:15px;animation:fade .5s both}
+.rec::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--magenta);margin-top:7px}
+.rec.ok::before{background:#1fbf75}
+.rec small{display:block;color:var(--panel-mut);font-size:13px}
+.idle{color:var(--panel-mut);font-size:15px;margin-top:18px}
+.note{font-size:14px;color:var(--mut);margin-top:18px}
 
-/* ---------- FAQ ---------- */
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
-.faq-item{border-top:1px solid var(--line)}
-.faq-item:last-child{border-bottom:1px solid var(--line)}
-.faq-q{width:100%;background:none;border:0;color:var(--text);text-align:left;padding:26px 0;font-family:var(--serif);font-size:23px;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center}
-.faq-q .pm{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:transform .3s,border-color .3s;font-family:var(--sans);font-size:18px;color:var(--gold)}
-.faq-item.open .pm{transform:rotate(45deg);border-color:var(--gold)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .5s ease}
-.faq-a p{padding-bottom:26px;color:var(--muted);max-width:640px}
+/* método */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px;position:relative;--p:0}
+.steps::before,.steps::after{content:"";position:absolute;top:11px;left:0;height:2px;background:var(--line);right:0}
+.steps::after{background:var(--acc);right:auto;width:calc(var(--p) * 100%)}
+.step i{display:block;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--bg);position:relative;z-index:1;margin-bottom:24px;transition:.4s}
+.step.on i{border-color:var(--acc);background:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 20%,transparent)}
+.step h3{font-size:26px;margin-bottom:8px}
+.step p{color:var(--mut);font-size:16px}
 
-/* ---------- CONTATO ---------- */
-.contact-wrap{border-radius:32px;border:1px solid var(--line-2);overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr;
-  background:radial-gradient(circle at 0% 0%,rgba(212,178,106,.15),transparent 50%),radial-gradient(circle at 100% 100%,rgba(94,230,255,.1),transparent 50%),var(--bg-2)}
-.contact-info{padding:56px}
-.contact-info h2{margin-bottom:20px}
-.contact-info>p{color:var(--muted);margin-bottom:36px}
-.c-item{display:flex;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
-.c-item svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.6;flex:none}
-.c-item small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
-.contact-form{padding:56px;background:rgba(0,0,0,.2);border-left:1px solid var(--line)}
-.form-note{font-size:12px;color:var(--muted);margin-top:14px}
+/* perguntas */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,80px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:700 clamp(20px,1.8vw,24px)/1.3 var(--display);cursor:pointer;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:400 22px var(--text);color:var(--acc);transition:rotate .3s}
+details[open] summary::after{rotate:45deg}
+details p{padding-bottom:24px;color:var(--mut)}
 
-/* ---------- FOOTER ---------- */
-footer{padding:60px 0 40px;border-top:1px solid var(--line);margin-top:130px}
-.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
-.foot p{font-size:13px;color:var(--muted)}
-.big-sign{font-family:var(--serif);font-style:italic;font-size:clamp(60px,12vw,180px);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(212,178,106,.35);margin-bottom:40px;letter-spacing:-2px;white-space:nowrap;overflow:hidden}
+/* contato */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px)}
+.contact h2{margin-bottom:18px}
+.info{margin-top:30px}
+.info a{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line)}
+.info svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.7;flex:none;margin-top:3px}
+.info small{display:block;color:var(--mut);font-size:14px}
+.side{display:grid;gap:20px;align-content:start}
+.side .stage{max-width:240px;justify-self:start}
+.map{border-radius:24px;overflow:hidden;height:260px;border:1px solid var(--line);margin-top:20px}
+.map iframe{width:100%;height:100%;border:0;display:block}
+form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:14px;font-weight:500;color:var(--panel-mut);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--panel-line);background:none;color:var(--panel-ink);font:16px var(--text);outline:none;transition:border-color .2s}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--magenta)}
+.f select option{background:var(--panel);color:var(--panel-ink)}
+.card .pri,.card .pri:hover{width:100%;background:var(--magenta);color:#fff}
+.small{font-size:13px;color:var(--panel-mut);margin-top:12px}
 
-/* whatsapp flutuante */
-.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -5px rgba(37,211,102,.6);transition:transform .2s}
-.wa:hover{transform:scale(1.08)}
-.wa svg{width:30px;height:30px;fill:#fff}
-.wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ring 2.2s infinite}
-@keyframes ring{to{transform:scale(1.6);opacity:0}}
+footer{padding:60px var(--gut) 40px;border-top:1px solid var(--line)}
+.sign{font:800 clamp(48px,10.5vw,170px)/.95 var(--display);letter-spacing:-.04em;margin-bottom:40px;white-space:nowrap;overflow:hidden}
+.sign span{color:var(--acc)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--mut)}
 
-/* ---------- RESPONSIVO ---------- */
-@media (max-width:980px){
-  .nav-links,.nav .btn{display:none}
-  .menu-toggle{display:grid;place-items:center}
-  .nav.open{border-radius:24px;flex-wrap:wrap}
-  .nav.open .nav-links{display:flex;flex-direction:column;width:100%;padding:12px 0 6px}
-  .hero .container,.about-grid,.sim-grid,.faq-grid,.contact-wrap{grid-template-columns:1fr}
-  .hero-card{max-width:520px}
-  .services{grid-template-columns:1fr 1fr}
-  .svc.feature{grid-column:span 2}
-  .stats{grid-template-columns:1fr 1fr}
-  .stat:nth-child(2){border-right:0}
-  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
-  .steps::before,.steps .line-fill{display:none}
-  .contact-form{border-left:0;border-top:1px solid var(--line)}
-  .about-grid{gap:50px}
+.wa{position:fixed;right:20px;bottom:20px;z-index:45;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7)}
+.wa svg{width:28px;height:28px;fill:#fff}
+
+/* rolagem horizontal só em telas largas e com movimento */
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  .hz{height:calc(var(--n) * 100vh)}
+  .hz .stick{position:sticky;top:0;height:100vh;overflow:hidden}
 }
-@media (max-width:620px){
-  section{padding:90px 0}
-  .services,.steps{grid-template-columns:1fr}
-  .svc.feature{grid-column:auto}
-  .row2{grid-template-columns:1fr}
-  .contact-info,.contact-form,.panel{padding:28px}
-  .stat{padding:28px 20px}.stat .num{font-size:46px}
-  .portrait .mono span{font-size:120px}
-  .scroll-hint{display:none}
+@media (max-width:899px),(prefers-reduced-motion:reduce){
+  .hz .stick{padding:90px 0 20px}
+  .track{flex-direction:column;width:100%;transform:none!important}
+  .panel{flex:none;grid-template-columns:minmax(0,1fr);gap:16px;padding:40px var(--gut)}
+  .panel .stage{order:-1;max-width:220px;justify-self:start}
+  .meter{display:none}
+}
+@media (max-width:1100px){.rail{display:none}}
+@media (max-width:899px){
+  .links,.top>.btn{display:none}
+  .burger{display:grid;place-items:center}
+  .hero .wrap,.split,.years .split,.fr,.diag,.faq,.contact{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:96px;align-items:start}
+  .hero .stage{order:-1;max-width:min(260px,30vh)}
+  .hero-foot{position:static;margin-top:50px}
+  .hero .wrap{gap:10px}
+  .pin{height:auto}
+  .pin>.stick{position:static;height:auto;padding:80px var(--gut)}
+  .fr .stage{max-width:220px;order:-1}
+  .front{opacity:1}
+  .words .w{opacity:1}
+  .split .stage,.years .stage{max-width:240px;justify-self:start}
+  .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:40px}
+  .steps::before,.steps::after{display:none}
+}
+@media (max-width:560px){
+  .answers,form .row,.steps,.pillars{grid-template-columns:minmax(0,1fr)}
+  .hero-foot .cue{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-}
-
-/* ---------- DUAS FRENTES (alternador) ---------- */
-.fronts{margin-top:22px;border-radius:24px;border:1px solid var(--line-2);background:var(--panel);padding:34px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
-.switch{display:inline-flex;padding:5px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid var(--line-2);position:relative}
-.switch button{position:relative;z-index:1;background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding:12px 20px;cursor:pointer;transition:color .3s}
-.switch button.on{color:#14110a}
-.switch .knob{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:linear-gradient(135deg,var(--gold-2),var(--gold));transition:all .45s cubic-bezier(.3,1.4,.5,1)}
-.front-text h3{font-family:var(--serif);font-weight:500;font-size:30px;margin-bottom:6px}
-.front-text p{color:var(--muted)}
-.front-text{transition:opacity .3s}
-.motto{text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.4vw,44px);margin-top:80px;color:var(--gold-2)}
-.motto span{display:inline-block;opacity:.25;transition:opacity .6s}
-.motto.in span{opacity:1}
-.motto.in span:nth-child(2){transition-delay:.5s}.motto.in span:nth-child(3){transition-delay:1s}
-
-/* ---------- DIAGNÓSTICO ---------- */
-.diag-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:stretch}
-.q-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:14px}
-.q-track{height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:34px}
-.q-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width .5s ease}
-.q-area{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--cyan);text-transform:uppercase;margin-bottom:12px}
-.q-text{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.25;min-height:120px;transition:opacity .25s,transform .25s}
-.q-text.out{opacity:0;transform:translateX(-20px)}
-.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
-.ans{padding:18px 14px;border-radius:14px;border:1px solid var(--line-2);background:rgba(0,0,0,.2);color:var(--text);font-family:var(--sans);font-size:15px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:6px}
-.ans b{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--muted);letter-spacing:1px}
-.ans:hover{border-color:var(--gold);transform:translateY(-3px);background:rgba(212,178,106,.08)}
-.ans:disabled{opacity:.35;pointer-events:none}
-.q-nav{display:flex;justify-content:space-between;margin-top:26px}
-.linkbtn{background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:12px;cursor:pointer;letter-spacing:1px}
-.linkbtn:hover{color:var(--gold)}
-.linkbtn:disabled{opacity:.3;cursor:default}
-.gauge-wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
-.gauge{width:100%;max-width:300px}
-.gauge .g-bg{stroke:rgba(255,255,255,.07)}
-.gauge .g-val{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1),stroke .6s}
-.g-num{font-family:var(--serif);font-size:64px;line-height:1;margin-top:-70px}
-.g-num small{font-size:26px;color:var(--muted)}
-.g-label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-top:10px}
-.recs{width:100%;text-align:left;margin-top:26px}
-.rec{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;color:#c8d0df;opacity:0;transform:translateY(10px);animation:recIn .5s forwards}
-.rec::before{content:"!";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:#14110a;background:var(--gold)}
-.rec.ok::before{content:"✓";background:#3ddc97}
-@keyframes recIn{to{opacity:1;transform:none}}
-.diag-idle{color:var(--muted);font-size:15px;margin-top:16px}
-
-/* ---------- MAPA ---------- */
-.map{border-top:1px solid var(--line);height:240px;filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.9);opacity:.85}
-.map iframe{width:100%;height:100%;border:0}
-
-@media (max-width:980px){
-  .diag-grid,.fronts{grid-template-columns:1fr}
-}
-@media (max-width:620px){
-  .answers{grid-template-columns:1fr}
-  .switch button{padding:10px 12px;font-size:11px}
+  .words .w,.front{opacity:1}
 }
 </style>
 </head>
-<body>
+<body data-tone="blue">
 
-<div class="progress" id="progress"></div>
-<div class="cursor-glow" id="glow"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="cur" id="cur" aria-hidden="true"><i class="ring"><span id="curLab"></span></i><i class="dot"></i></div>
 
-<!-- =================== NAV =================== -->
-<header class="nav" id="nav">
-  <a href="#inicio" class="brand" aria-label="Início">
-    <div class="brand-mark">N</div>
-    <div class="brand-name">Noemia Galduroz<small>Advocacia</small></div>
-  </a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#servicos">Área de Atuação</a></li>
+<header class="top" id="top">
+  <a href="#inicio" class="logo"><b>NG</b><span>Noemia Galduroz<small>Advocacia</small></span></a>
+  <ul class="links">
+    <li><a href="#atuacao">Atuação</a></li>
     <li><a href="#sobre">Sobre</a></li>
     <li><a href="#diagnostico">Diagnóstico</a></li>
-    <li><a href="#faq">Perguntas</a></li>
+    <li><a href="#perguntas">Perguntas</a></li>
     <li><a href="#contato">Localização</a></li>
   </ul>
-  <a href="https://wa.me/5515996781958" target="_blank" rel="noopener" class="btn btn-gold">(15) 99678-1958
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 01-13.5 7.8L3 21l1.3-4.4A9 9 0 1121 12z"/></svg></a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+  <a class="btn pri mag" href="https://wa.me/5515996781958" target="_blank" rel="noopener">(15) 99678-1958</a>
+  <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
 </header>
 
+<nav class="sheet" id="sheet" aria-label="Menu">
+  <button class="x" id="sheetX" aria-label="Fechar menu">✕</button>
+  <a href="#atuacao">Atuação</a><a href="#sobre">Sobre</a><a href="#diagnostico">Diagnóstico</a><a href="#perguntas">Perguntas</a><a href="#contato">Localização</a>
+</nav>
+
+<ul class="rail" id="rail"></ul>
+
 <main>
-<!-- =================== HERO =================== -->
-<section class="hero" id="inicio">
-  <canvas id="net" aria-hidden="true"></canvas>
-  <div class="container">
-    <div>
-      <span class="tag reveal"><i class="dot"></i> Sorocaba · Votorantim e região</span>
-      <h1 class="reveal d1">Advocacia Trabalhista <em>Empresarial.</em></h1>
-      <div class="typed-line reveal d2" aria-live="polite">&gt; <b id="typed"></b><span class="caret"></span></div>
-      <p class="lead reveal d2">Assessoria e consultoria de alto valor jurídico e estratégico para empresas, combinando a advocacia preventiva e a contenciosa.</p>
-      <div class="hero-cta reveal d3">
-        <a href="https://wa.me/5515996781958" target="_blank" rel="noopener" class="btn btn-gold">Falar com Noemia Galduroz
+<section class="band hero" id="inicio" data-tone="blue" data-shape="scales" data-label="Início">
+  <div class="wrap">
+    <div id="heroCopy">
+      <p class="kick"><i></i>Sorocaba, Votorantim e região</p>
+      <h1><span><b>Advocacia</b></span><span><b>trabalhista</b></span><span><b>empresarial</b></span></h1>
+      <p class="lede">Prevenir riscos. Orientar decisões. Resolver conflitos. Proteger o negócio.</p>
+      <div class="ctas">
+        <a class="btn pri mag" href="https://wa.me/5515996781958" target="_blank" rel="noopener">Falar com Noemia Galduroz
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#diagnostico" class="btn btn-ghost">Fazer diagnóstico de risco</a>
+        <a class="btn sec mag" href="#atuacao">Ver área de atuação</a>
       </div>
     </div>
-
-    <div class="hero-card reveal d2" id="tiltCard">
-      <div class="win-bar"><i></i><i></i><i></i></div>
-      <div class="hc-row"><span>PREVENIR</span><span>Riscos trabalhistas</span></div>
-      <div class="hc-row"><span>ORIENTAR</span><span>Decisões da gestão</span></div>
-      <div class="hc-row"><span>RESOLVER</span><span>Conflitos e demandas</span></div>
-      <div class="hc-row"><span>PROTEGER</span><span class="hc-ok">● O negócio</span></div>
-      <div class="hc-foot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-        30 anos de advocacia, docência e pesquisa no Direito do Trabalho.
-      </div>
-    </div>
+    <div class="stage"></div>
   </div>
-  <div class="scroll-hint">ROLE<i></i></div>
+  <div class="hero-foot"><span>Doutora em Direito · 30 anos de advocacia, docência e pesquisa</span><span class="cue"><i></i>Role para explorar</span></div>
 </section>
 
-<!-- =================== MARQUEE =================== -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Atuação preventiva</span><span>Advocacia contenciosa</span><span>LGPD trabalhista</span><span>Compliance trabalhista</span><span>Treinamentos e cursos</span><span>Políticas internas</span>
-    <span>Atuação preventiva</span><span>Advocacia contenciosa</span><span>LGPD trabalhista</span><span>Compliance trabalhista</span><span>Treinamentos e cursos</span><span>Políticas internas</span>
+<section class="pin" id="manifesto" style="--len:2.2" data-tone="blue" data-shape="net">
+  <div class="stick">
+    <p class="words" id="words">O escritório está estruturado na assessoria e consultoria de alto valor jurídico e estratégico, combinando a advocacia preventiva e contenciosa. <em>Conhecimento jurídico.</em> <em>Visão empresarial.</em> <em>Estratégia.</em></p>
   </div>
-</div>
+</section>
 
-<!-- =================== SERVIÇOS =================== -->
-<section id="servicos">
-  <div class="container">
-    <div class="section-head">
+<div class="marq" id="marq" data-tone="paper"><div><span>Atuação preventiva</span><span>Advocacia contenciosa</span><span>LGPD trabalhista</span><span>Compliance trabalhista</span><span>Treinamento e cursos</span></div></div>
+
+<section class="hz" id="atuacao" style="--n:5" data-tone="paper" data-label="Atuação">
+  <div class="stick">
+    <div class="hz-head">
+      <h2>Áreas de atuação</h2>
+      <div class="tabs" id="tabs"></div>
+      <div class="meter"><i id="meter"></i></div>
+    </div>
+    <div class="track" id="track">
+      <article class="panel" id="serv-preventiva" data-shape="shield" data-name="Preventiva">
+        <div><span class="tag">Prevenir</span><h3>Atuação preventiva empresarial</h3>
+          <p>Empresas com políticas internas e decisões preventivas, elaboradas com suporte jurídico, contribuem para a construção e/ou efetivação de cultura empresarial que evita riscos, conflitos interpessoais e demandas judiciais.</p>
+          <ul class="chips"><li>Políticas internas</li><li>Contratos de trabalho</li><li>Orientação à gestão</li></ul></div>
+        <div class="stage"></div>
+      </article>
+      <article class="panel" id="serv-contenciosa" data-shape="doc" data-name="Contenciosa">
+        <div><span class="tag">Defender</span><h3>Advocacia contenciosa</h3>
+          <p>Na advocacia contenciosa, analisamos o caso e os riscos envolvidos, definindo a melhor condução processual para a defesa e proteção dos interesses empresariais.</p>
+          <ul class="chips"><li>Reclamações trabalhistas</li><li>Análise de riscos</li><li>Estratégia processual</li></ul></div>
+        <div class="stage"></div>
+      </article>
+      <article class="panel" id="serv-lgpd" data-shape="lock" data-name="LGPD">
+        <div><span class="tag">Proteger dados</span><h3>LGPD em questões trabalhistas</h3>
+          <p>Análise e elaboração de políticas internas e do contrato individual de trabalho, adequando o tratamento de dados pessoais dos colaboradores à Lei Geral de Proteção de Dados.</p>
+          <ul class="chips"><li>Políticas de privacidade</li><li>Cláusulas contratuais</li><li>Dados de colaboradores</li></ul></div>
+        <div class="stage"></div>
+      </article>
+      <article class="panel" id="serv-compliance" data-shape="clip" data-name="Compliance">
+        <div><span class="tag">Conformidade</span><h3>Compliance trabalhista</h3>
+          <p>Elaboração ou revisão de Programas de Compliance Trabalhista, com o objetivo de prevenir riscos relacionados às práticas das relações trabalhistas.</p>
+          <ul class="chips"><li>Programas de compliance</li><li>Códigos de conduta</li><li>Canais de denúncia</li></ul></div>
+        <div class="stage"></div>
+      </article>
+      <article class="panel" id="serv-treinamento" data-shape="cap" data-name="Treinamentos">
+        <div><span class="tag">Capacitar</span><h3>Treinamento e cursos</h3>
+          <p>Palestras e treinamentos para lideranças, gestores e RH sobre temas recorrentes do cotidiano trabalhista empresarial.</p>
+          <ul class="chips"><li>Lideranças</li><li>Equipes de RH</li><li>Palestras in company</li></ul></div>
+        <div class="stage"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pin" id="frentes" style="--len:2.4" data-tone="blue" data-shape="shield" data-label="Frentes">
+  <div class="stick">
+    <div class="fr">
       <div>
-        <div class="eyebrow reveal">Áreas de atuação</div>
-        <h2 class="reveal d1">Advocacia Trabalhista<br><em>Empresarial.</em></h2>
+        <h2>Atuamos em duas frentes</h2>
+        <div class="front on" id="f0"><h3>Preventiva</h3><p>Para prevenir e reduzir riscos, com políticas internas, contratos e decisões tomadas com suporte jurídico.</p></div>
+        <div class="front" id="f1"><h3>Contenciosa</h3><p>Para defender e proteger direitos da empresa nas demandas judiciais, com estratégia e segurança jurídica.</p></div>
       </div>
-      <p class="reveal d2">O escritório está estruturado na assessoria e consultoria de alto valor jurídico e estratégico, combinando a advocacia preventiva e contenciosa.</p>
-    </div>
-
-    <div class="services">
-      <article class="svc reveal" id="serv-preventiva">
-        <div class="svc-top"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div><span class="svc-num">01</span></div>
-        <h3>Atuação preventiva empresarial</h3>
-        <p>Empresas com políticas internas e decisões preventivas, elaboradas com suporte jurídico, contribuem para a construção e/ou efetivação de cultura empresarial que evita riscos, conflitos interpessoais e demandas judiciais.</p>
-        <ul><li>Políticas e regulamentos internos</li><li>Revisão de contratos de trabalho</li><li>Orientação à gestão e ao RH</li><li>Prevenção de passivos trabalhistas</li></ul>
-        <div class="svc-more"><i>+</i> ver detalhes</div>
-      </article>
-      <article class="svc reveal d1" id="serv-contenciosa">
-        <div class="svc-top"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><span class="svc-num">02</span></div>
-        <h3>Advocacia contenciosa</h3>
-        <p>Na advocacia contenciosa, analisamos o caso e os riscos envolvidos, definindo a melhor condução processual para a defesa e proteção dos interesses empresariais.</p>
-        <ul><li>Defesa em reclamações trabalhistas</li><li>Análise de riscos do caso</li><li>Estratégia processual</li><li>Audiências e acordos</li></ul>
-        <div class="svc-more"><i>+</i> ver detalhes</div>
-      </article>
-      <article class="svc reveal d2" id="serv-compliance">
-        <div class="svc-top"><div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg></div><span class="svc-num">03</span></div>
-        <h3>Compliance trabalhista</h3>
-        <p>Elaboração ou revisão de Programas de Compliance Trabalhista, com o objetivo de prevenir riscos relacionados às práticas das relações trabalhistas.</p>
-        <ul><li>Programas de compliance</li><li>Códigos de conduta</li><li>Canais de denúncia e apuração</li><li>Revisão de práticas internas</li></ul>
-        <div class="svc-more"><i>+</i> ver detalhes</div>
-      </article>
-      <article class="svc feature reveal" id="serv-lgpd">
-        <div class="svc-top"><div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg></div><span class="svc-num">04</span></div>
-        <span class="chip">TECNOLOGIA &amp; DADOS</span>
-        <h3>LGPD em questões trabalhistas</h3>
-        <p>Análise e elaboração de políticas internas e do contrato individual de trabalho, adequando o tratamento de dados pessoais dos colaboradores à Lei Geral de Proteção de Dados.</p>
-        <ul><li>Políticas internas de privacidade</li><li>Cláusulas de LGPD no contrato de trabalho</li><li>Dados de saúde, biometria e imagem</li><li>Ciclo do colaborador: da seleção ao desligamento</li></ul>
-        <div class="svc-more"><i>+</i> ver detalhes</div>
-      </article>
-      <article class="svc reveal d1" id="serv-treinamento">
-        <div class="svc-top"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/></svg></div><span class="svc-num">05</span></div>
-        <h3>Treinamento e cursos</h3>
-        <p>Palestras e treinamentos para lideranças, gestores e RH sobre temas recorrentes do cotidiano trabalhista empresarial.</p>
-        <ul><li>Capacitação de lideranças</li><li>Treinamentos para RH</li><li>Palestras in company</li><li>Atualização legislativa</li></ul>
-        <div class="svc-more"><i>+</i> ver detalhes</div>
-      </article>
-    </div>
-
-    <div class="fronts reveal">
-      <div class="switch" id="switch">
-        <span class="knob" id="knob"></span>
-        <button class="on" data-f="0">Preventiva</button>
-        <button data-f="1">Contenciosa</button>
-      </div>
-      <div class="front-text" id="frontText">
-        <h3>Atuamos em duas frentes</h3>
-        <p></p>
-      </div>
-    </div>
-
-    <p class="motto" id="motto"><span>Conhecimento jurídico.</span> <span>Visão empresarial.</span> <span>Estratégia.</span></p>
-  </div>
-</section>
-
-<!-- =================== SOBRE =================== -->
-<section id="sobre" style="padding-top:40px">
-  <div class="container about-grid">
-    <div class="portrait reveal">
-      <!-- Para usar uma foto: troque o bloco .mono abaixo por <img src="foto.jpg" alt="Dra. Noemia Galduroz"> -->
-      <div class="orbit o1"></div><div class="orbit o2"></div>
-      <div class="mono"><span>NG</span></div>
-      <div class="badge-float">
-        <div><small>TÍTULO</small><b>Doutora em Direito</b></div>
-        <div style="text-align:right"><small>ADVOCACIA</small><b>30 anos</b></div>
-      </div>
-    </div>
-    <div class="about-text">
-      <div class="eyebrow reveal">Sobre</div>
-      <h2 class="reveal d1">Dra. Noemia <em>Galduroz.</em></h2>
-      <p class="reveal d2">Dra. Noemia Galduroz possui uma trajetória que concilia o exercício da <strong>advocacia</strong>, da <strong>docência</strong> e <strong>pesquisa</strong> no Direito do Trabalho.</p>
-      <p class="reveal d2">Como advogada e Doutora em Direito há trinta anos, atua como professora titular de Direito do Trabalho e Processual do Trabalho, além de proferir palestras com temas recorrentes do cotidiano trabalhista empresarial.</p>
-      <div class="timeline reveal d3">
-        <div class="tl"><b>Advocacia</b><span>Assessoria, consultoria e contencioso trabalhista para empresas</span></div>
-        <div class="tl"><b>Docência</b><span>Professora titular de Direito do Trabalho e Processual do Trabalho</span></div>
-        <div class="tl"><b>Pesquisa</b><span>Doutora em Direito, com produção acadêmica na área trabalhista</span></div>
-        <div class="tl"><b>Palestras</b><span>Temas recorrentes do cotidiano trabalhista empresarial</span></div>
-      </div>
-      <div class="hero-cta reveal d3" style="margin-top:34px">
-        <!-- Troque o link abaixo pelo perfil real do Instagram -->
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="btn btn-ghost">Seguir no Instagram
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg></a>
-      </div>
+      <div class="stage"></div>
     </div>
   </div>
 </section>
 
-<!-- =================== NÚMEROS =================== -->
-<div class="container reveal">
-  <div class="stats">
-    <div class="stat"><span class="mini">// trajetória</span><div class="num"><span data-count="30">0</span></div><p>anos de advocacia e doutorado em Direito</p></div>
-    <div class="stat"><span class="mini">// frentes</span><div class="num"><span data-count="2">0</span></div><p>preventiva e contenciosa</p></div>
-    <div class="stat"><span class="mini">// áreas</span><div class="num"><span data-count="5">0</span></div><p>áreas de atuação empresarial</p></div>
-    <div class="stat"><span class="mini">// foco</span><div class="num"><span data-count="100">0</span><sup>%</sup></div><p>dedicado ao Direito do Trabalho</p></div>
-  </div>
-</div>
-
-<!-- =================== DIAGNÓSTICO =================== -->
-<section class="sim" id="diagnostico" style="margin-top:130px">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow reveal">Ferramenta para empresas</div>
-        <h2 class="reveal d1">Diagnóstico de <em>risco trabalhista.</em></h2>
-      </div>
-      <p class="reveal d2">Responda 8 perguntas rápidas e veja um indicador do nível de exposição da sua empresa. As respostas ficam no seu navegador, nada é enviado.</p>
-    </div>
-    <div class="diag-grid">
-      <div class="panel reveal">
-        <div class="q-head"><span id="qCount">PERGUNTA 1 / 8</span><span id="qPct">0%</span></div>
-        <div class="q-track"><i id="qBar"></i></div>
-        <div class="q-area" id="qArea"></div>
-        <div class="q-text" id="qText"></div>
-        <div class="answers">
-          <button class="ans" data-v="0">Sim<b>IMPLEMENTADO</b></button>
-          <button class="ans" data-v="0.5">Em parte<b>PARCIAL</b></button>
-          <button class="ans" data-v="1">Não<b>INEXISTENTE</b></button>
-        </div>
-        <div class="q-nav"><button class="linkbtn" id="qBack" disabled>← VOLTAR</button><button class="linkbtn" id="qReset">RECOMEÇAR ↺</button></div>
-      </div>
-
-      <div class="panel reveal d1 gauge-wrap" aria-live="polite">
-        <div class="eyebrow" style="margin-bottom:20px">Índice de exposição</div>
-        <svg class="gauge" viewBox="0 0 200 110">
-          <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#3ddc97"/><stop offset=".5" stop-color="#d4b26a"/><stop offset="1" stop-color="#ff6b6b"/></linearGradient></defs>
-          <path class="g-bg" d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke-width="14" stroke-linecap="round"/>
-          <path class="g-val" id="gVal" d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="267" stroke-dashoffset="267"/>
-        </svg>
-        <div class="g-num"><span id="gNum">–</span><small>%</small></div>
-        <div class="g-label" id="gLabel" style="color:var(--muted)">aguardando respostas</div>
-        <div class="recs" id="recs"><p class="diag-idle">Ao final, você verá os pontos de atenção e as áreas de atuação relacionadas.</p></div>
-        <a class="btn btn-gold" id="diagCta" href="#" target="_blank" rel="noopener" style="margin-top:24px;display:none">Discutir resultado pelo WhatsApp</a>
-      </div>
-    </div>
-    <div class="disclaimer reveal" style="margin-top:22px">Ferramenta educativa e indicativa. Não constitui parecer jurídico nem substitui a análise individualizada da empresa.</div>
-  </div>
-</section>
-
-<!-- =================== PROCESSO =================== -->
-<section id="processo">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow reveal">Como trabalhamos</div>
-        <h2 class="reveal d1">Do diagnóstico<br>à <em>estratégia.</em></h2>
-      </div>
-    </div>
-    <div class="steps reveal" id="steps">
-      <div class="line-fill"></div>
-      <div class="step"><div class="step-dot">01</div><h4>Diagnóstico</h4><p>Entendimento da empresa, de suas práticas e dos riscos envolvidos.</p></div>
-      <div class="step"><div class="step-dot">02</div><h4>Estratégia</h4><p>Definição do melhor caminho, preventivo ou processual, com segurança jurídica.</p></div>
-      <div class="step"><div class="step-dot">03</div><h4>Execução</h4><p>Políticas, contratos, programas de compliance, treinamentos ou defesa judicial.</p></div>
-      <div class="step"><div class="step-dot">04</div><h4>Acompanhamento</h4><p>Suporte contínuo às decisões da gestão e atualização diante de mudanças legais.</p></div>
+<section class="band" id="sobre" data-tone="paper" data-shape="ng" data-label="Sobre">
+  <div class="wrap split">
+    <div class="stage"></div>
+    <div class="about">
+      <h2>Dra. Noemia Galduroz</h2>
+      <p>Dra. Noemia Galduroz possui uma trajetória que concilia o exercício da <strong>advocacia</strong>, da <strong>docência</strong> e <strong>pesquisa</strong> no Direito do Trabalho.</p>
+      <ul class="pillars">
+        <li><b>Advocacia</b><span>Assessoria, consultoria e contencioso para empresas</span></li>
+        <li><b>Docência</b><span>Professora titular de Direito e Processo do Trabalho</span></li>
+        <li><b>Pesquisa</b><span>Doutora em Direito</span></li>
+        <li><b>Palestras</b><span>Temas do cotidiano trabalhista empresarial</span></li>
+      </ul>
+      <!-- Troque pelo endereço real do Instagram -->
+      <a class="btn sec mag" href="https://www.instagram.com/" target="_blank" rel="noopener">Seguir no Instagram
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- =================== FAQ =================== -->
-<section id="faq" style="padding-top:0">
-  <div class="container faq-grid">
+<section class="band years" id="trajetoria" data-tone="accent" data-shape="thirty">
+  <div class="wrap split">
     <div>
-      <div class="eyebrow reveal">Perguntas frequentes</div>
-      <h2 class="reveal d1">Dúvidas comuns de <em>empresas.</em></h2>
+      <h2>Trinta anos como advogada e Doutora em Direito</h2>
+      <p>Atua como professora titular de Direito do Trabalho e Processual do Trabalho, além de proferir palestras com temas recorrentes do cotidiano trabalhista empresarial.</p>
     </div>
-    <div class="reveal d2" id="faqList">
-      <div class="faq-item"><button class="faq-q">Por que investir em advocacia trabalhista preventiva?<span class="pm">+</span></button>
-        <div class="faq-a"><p>Políticas internas, contratos bem redigidos e decisões tomadas com suporte jurídico ajudam a construir uma cultura empresarial que evita riscos, conflitos interpessoais e demandas judiciais.</p></div></div>
-      <div class="faq-item"><button class="faq-q">O que a LGPD exige da empresa em relação aos empregados?<span class="pm">+</span></button>
-        <div class="faq-a"><p>A empresa trata muitos dados dos colaboradores, como documentos, informações de saúde, biometria e imagem. A LGPD exige bases legais, transparência e segurança nesse tratamento, o que deve se refletir nas políticas internas e no contrato individual de trabalho.</p></div></div>
-      <div class="faq-item"><button class="faq-q">O que é um programa de compliance trabalhista?<span class="pm">+</span></button>
-        <div class="faq-a"><p>É um conjunto de regras, procedimentos e controles internos, como código de conduta, canais de denúncia e treinamentos, que orientam as práticas das relações de trabalho e reduzem riscos para a empresa.</p></div></div>
-      <div class="faq-item"><button class="faq-q">Minha empresa recebeu uma reclamação trabalhista. E agora?<span class="pm">+</span></button>
-        <div class="faq-a"><p>Os prazos processuais são curtos. O ideal é buscar orientação imediatamente para analisar o caso, os riscos envolvidos e definir a melhor condução da defesa.</p></div></div>
-      <div class="faq-item"><button class="faq-q">Os treinamentos podem ser feitos na empresa?<span class="pm">+</span></button>
-        <div class="faq-a"><p>Sim. Palestras e treinamentos podem ser direcionados a lideranças, gestores e RH, abordando os temas mais relevantes para a realidade da empresa.</p></div></div>
+    <div class="stage"></div>
+  </div>
+</section>
+
+<section class="band" id="diagnostico" data-tone="blue" data-shape="none" data-label="Diagnóstico">
+  <div class="wrap">
+    <div class="diag-head">
+      <h2>Diagnóstico de risco trabalhista</h2>
+      <p>Oito perguntas rápidas indicam o nível de exposição da sua empresa. As respostas ficam no seu navegador.</p>
+    </div>
+    <div class="diag">
+      <div class="card">
+        <div class="q-top"><span id="qCount">Pergunta 1 de 8</span><span id="qPct">0%</span></div>
+        <div class="q-bar"><i id="qBar"></i></div>
+        <div class="q-area" id="qArea">Atuação preventiva</div>
+        <div class="q-text" id="qText">A empresa possui políticas internas escritas e divulgadas aos colaboradores?</div>
+        <div class="answers">
+          <button class="ans" id="aSim" data-v="0">Sim</button>
+          <button class="ans" id="aParte" data-v="0.5">Em parte</button>
+          <button class="ans" id="aNao" data-v="1">Não</button>
+        </div>
+        <div class="q-nav"><button class="lnk" id="qBack" disabled>← Voltar</button><button class="lnk" id="qReset">Recomeçar</button></div>
+      </div>
+      <div class="card gauge-card" aria-live="polite">
+        <h3>Índice de exposição</h3>
+        <svg class="gauge" viewBox="0 0 200 110">
+          <path d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="var(--panel-line)" stroke-width="14" stroke-linecap="round"/>
+          <path id="gVal" d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="var(--magenta)" stroke-width="14" stroke-linecap="round" stroke-dasharray="267" stroke-dashoffset="267"/>
+        </svg>
+        <div class="g-num"><span id="gNum">0</span><small>%</small></div>
+        <div class="g-lab" id="gLab">Responda para calcular</div>
+        <div class="recs" id="recs"><p class="idle">Ao final, você verá os pontos de atenção e as áreas de atuação relacionadas.</p></div>
+        <a class="btn pri" id="diagCta" href="#" target="_blank" rel="noopener" style="margin-top:22px;display:none;background:var(--magenta);color:#fff">Discutir resultado pelo WhatsApp</a>
+      </div>
+    </div>
+    <p class="note">Ferramenta educativa e indicativa. Não constitui parecer jurídico nem substitui a análise individualizada da empresa.</p>
+  </div>
+</section>
+
+<section class="band" id="metodo" data-tone="paper" data-shape="none">
+  <div class="wrap">
+    <h2>Como trabalhamos</h2>
+    <div class="steps" id="steps">
+      <div class="step"><i></i><h3>Diagnóstico</h3><p>Entendimento da empresa, de suas práticas e dos riscos envolvidos.</p></div>
+      <div class="step"><i></i><h3>Estratégia</h3><p>Definição do melhor caminho, preventivo ou processual, com segurança jurídica.</p></div>
+      <div class="step"><i></i><h3>Execução</h3><p>Políticas, contratos, programas de compliance, treinamentos ou defesa judicial.</p></div>
+      <div class="step"><i></i><h3>Acompanhamento</h3><p>Suporte contínuo às decisões da gestão diante de mudanças legais.</p></div>
     </div>
   </div>
 </section>
 
-<!-- =================== CONTATO / LOCALIZAÇÃO =================== -->
-<section id="contato" style="padding-top:0;padding-bottom:0">
-  <div class="container">
-    <div class="contact-wrap reveal">
-      <div class="contact-info" style="padding-bottom:0">
-        <div class="eyebrow">Contato e localização</div>
-        <h2>Vamos conversar sobre a <em>sua empresa.</em></h2>
-        <p>Advocacia Trabalhista Empresarial em Sorocaba, Votorantim e região.</p>
-        <a class="c-item" href="https://wa.me/5515996781958" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-13.5 7.8L3 21l1.3-4.4A9 9 0 1121 12z"/></svg>
-          <div><small>WhatsApp</small>(15) 99678-1958</div></a>
-        <a class="c-item" href="https://www.google.com/maps/search/?api=1&query=R.+Agostinho+Gomes,+247,+Votorantim+-+SP,+18110-696" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <div><small>Endereço</small>R. Agostinho Gomes, 247 · Jardim Maria José<br>Votorantim - SP, 18110-696</div></a>
-        <div class="map" style="margin:24px -56px 0">
-          <iframe title="Mapa do escritório" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=R.+Agostinho+Gomes,+247,+Votorantim+-+SP,+18110-696&output=embed"></iframe>
-        </div>
+<section class="band" id="perguntas" data-tone="paper" data-shape="none" data-label="Perguntas" style="padding-top:0">
+  <div class="wrap faq">
+    <h2>Perguntas frequentes</h2>
+    <div>
+      <details><summary>Por que investir em advocacia trabalhista preventiva?</summary><p>Políticas internas, contratos bem redigidos e decisões tomadas com suporte jurídico ajudam a construir uma cultura empresarial que evita riscos, conflitos interpessoais e demandas judiciais.</p></details>
+      <details><summary>O que a LGPD exige da empresa em relação aos empregados?</summary><p>A empresa trata muitos dados dos colaboradores, como documentos, informações de saúde, biometria e imagem. A LGPD exige bases legais, transparência e segurança nesse tratamento, o que deve se refletir nas políticas internas e no contrato individual de trabalho.</p></details>
+      <details><summary>O que é um programa de compliance trabalhista?</summary><p>É um conjunto de regras, procedimentos e controles internos, como código de conduta, canais de denúncia e treinamentos, que orientam as práticas das relações de trabalho e reduzem riscos para a empresa.</p></details>
+      <details><summary>Minha empresa recebeu uma reclamação trabalhista. E agora?</summary><p>Os prazos processuais são curtos. O ideal é buscar orientação imediatamente para analisar o caso, os riscos envolvidos e definir a melhor condução da defesa.</p></details>
+      <details><summary>Os treinamentos podem ser feitos na empresa?</summary><p>Sim. Palestras e treinamentos podem ser direcionados a lideranças, gestores e RH, abordando os temas mais relevantes para a realidade da empresa.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contato" data-tone="blue" data-shape="pin" data-label="Contato">
+  <div class="wrap contact">
+    <div>
+      <h2>Vamos conversar sobre a sua empresa</h2>
+      <p class="mut">Advocacia Trabalhista Empresarial em Sorocaba, Votorantim e região.</p>
+      <div class="info">
+        <a href="https://wa.me/5515996781958" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-13.5 7.8L3 21l1.3-4.4A9 9 0 1121 12z"/></svg><span><small>WhatsApp</small>(15) 99678-1958</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=R.+Agostinho+Gomes,+247,+Votorantim+-+SP,+18110-696" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Endereço</small>R. Agostinho Gomes, 247 · Jardim Maria José<br>Votorantim - SP, 18110-696</span></a>
       </div>
-      <form class="contact-form" id="contactForm">
-        <div class="row2">
-          <div class="field"><label for="cNome">Nome</label><input id="cNome" required placeholder="Seu nome"></div>
-          <div class="field"><label for="cEmpresa">Empresa</label><input id="cEmpresa" placeholder="Razão social ou nome fantasia"></div>
+      <div class="map"><iframe title="Mapa do escritório" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+Agostinho+Gomes,+247,+Votorantim+-+SP,+18110-696&amp;output=embed"></iframe></div>
+    </div>
+    <div class="side">
+      <div class="stage"></div>
+      <form class="card" id="form">
+        <div class="row">
+          <div class="f"><label for="cNome">Nome</label><input id="cNome" required autocomplete="name"></div>
+          <div class="f"><label for="cEmpresa">Empresa</label><input id="cEmpresa" autocomplete="organization"></div>
         </div>
-        <div class="row2">
-          <div class="field"><label for="cCargo">Cargo</label><input id="cCargo" placeholder="Ex.: Diretor(a), RH"></div>
-          <div class="field"><label for="cTel">Telefone</label><input id="cTel" required placeholder="(15) 00000-0000"></div>
+        <div class="row">
+          <div class="f"><label for="cCargo">Cargo</label><input id="cCargo" autocomplete="organization-title"></div>
+          <div class="f"><label for="cTel">Telefone</label><input id="cTel" required type="tel" autocomplete="tel"></div>
         </div>
-        <div class="field"><label for="cArea">Assunto</label>
-          <select id="cArea"><option>Atuação preventiva</option><option>Advocacia contenciosa</option><option>LGPD trabalhista</option><option>Compliance trabalhista</option><option>Treinamento e cursos</option><option>Outro</option></select></div>
-        <div class="field"><label for="cMsg">Mensagem</label><textarea id="cMsg" rows="4" placeholder="Conte brevemente a necessidade da empresa"></textarea></div>
-        <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center">Enviar pelo WhatsApp
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <p class="form-note">Os dados informados são usados apenas para retorno do contato, conforme a LGPD.</p>
+        <div class="f"><label for="cArea">Assunto</label><select id="cArea"><option>Atuação preventiva</option><option>Advocacia contenciosa</option><option>LGPD trabalhista</option><option>Compliance trabalhista</option><option>Treinamento e cursos</option><option>Outro</option></select></div>
+        <div class="f"><label for="cMsg">Mensagem</label><textarea id="cMsg" rows="3"></textarea></div>
+        <button class="btn pri" type="submit">Enviar pelo WhatsApp</button>
+        <p class="small">Os dados são usados apenas para retorno do contato, conforme a LGPD.</p>
       </form>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="container">
-    <div class="big-sign">Noemia Galduroz</div>
-    <div class="foot">
-      <p>© <span id="year"></span> Noemia Galduroz Advocacia · Todos os direitos reservados.</p>
-      <p>Advocacia Trabalhista Empresarial em Sorocaba, Votorantim e região.</p>
-    </div>
-  </div>
+<footer data-tone="blue">
+  <div class="sign">Noemia Galduroz<span>.</span></div>
+  <div class="foot"><span>© <span id="year">2026</span> Noemia Galduroz Advocacia. Todos os direitos reservados.</span><span>Sorocaba, Votorantim e região</span></div>
 </footer>
 
 <a class="wa" href="https://wa.me/5515996781958" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
@@ -656,220 +538,324 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line);margin-top:130px}
 </a>
 
 <script>
-/* =========================================================
-   CONFIGURAÇÃO: número do WhatsApp (55 + DDD + número)
-   ========================================================= */
+{
 const WHATSAPP = '5515996781958';
-const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+const wa = t => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t);
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const wideQ = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+const fine = matchMedia('(pointer: fine)').matches;
+$('year').textContent = new Date().getFullYear();
 
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.getElementById('year').textContent = new Date().getFullYear();
+/* ---------- formas das partículas ---------- */
+const ICONS = {
+  scales: 'M12 3.5v16.5 M7 20.5h10 M2.5 7h19 M4.5 7L1.5 14 M4.5 7l3 7 M1.5 14a3 3 0 006 0z M19.5 7l-3 7 M19.5 7l3 7 M16.5 14a3 3 0 006 0z M12 2.2a1.3 1.3 0 100 2.6 1.3 1.3 0 100-2.6z',
+  shield: 'M12 2.5l8 3.5v5.5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z M8.5 12l2.5 2.5 4.5-5',
+  doc: 'M14 2.5H6.5a2 2 0 00-2 2v15a2 2 0 002 2h11a2 2 0 002-2V8z M14 2.5V8h5.5 M8 13h8 M8 17h5.5',
+  lock: 'M5 10.5h14v10.5H5z M8 10.5V7a4 4 0 018 0v3.5 M12 14.5v3',
+  clip: 'M6 4.5h12v17H6z M9 4.5V2.8h6v1.7 M9 13l2.2 2.2L15.5 11',
+  cap: 'M1.5 9.5L12 5l10.5 4.5L12 14z M6.5 11.5v5c0 1.6 2.5 3.2 5.5 3.2s5.5-1.6 5.5-3.2v-5 M22.5 9.5v6',
+  pin: 'M12 22s-7.5-6.4-7.5-12.3a7.5 7.5 0 0115 0C19.5 15.6 12 22 12 22z M12 7a2.8 2.8 0 100 5.6 2.8 2.8 0 100-5.6z'
+};
+const TEXTS = {ng: 'NG', thirty: '30'};
+const cache = {};
+function sample(name){
+  if (cache[name]) return cache[name];
+  const S = 260, c = document.createElement('canvas');
+  c.width = c.height = S;
+  const x = c.getContext('2d');
+  x.fillStyle = x.strokeStyle = '#000';
+  if (ICONS[name]){
+    x.setTransform(S / 28, 0, 0, S / 28, S * 2 / 28, S * 2 / 28);
+    x.lineWidth = 1.5; x.lineCap = 'round'; x.lineJoin = 'round';
+    x.stroke(new Path2D(ICONS[name]));
+  } else {
+    x.font = '800 150px "Red Hat Display", sans-serif';
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(TEXTS[name], S / 2, S / 2 + 8);
+  }
+  const d = x.getImageData(0, 0, S, S).data, out = [];
+  for (let y = 0; y < S; y += 2) for (let i = 0; i < S; i += 2) if (d[(y * S + i) * 4 + 3] > 120) out.push([i / S, y / S]);
+  if (!out.length) out.push([.5, .5]);
+  return cache[name] = out;
+}
 
-/* ---------- Rede de dados animada (hero) ---------- */
-(function(){
-  const c = document.getElementById('net'), ctx = c.getContext('2d');
-  let w, h, pts = [], mouse = {x:-999, y:-999};
+/* ---------- motor de partículas ---------- */
+const cv = $('fx'), ctx = cv.getContext('2d');
+let W = 0, H = 0;
+const N = innerWidth < 700 ? 900 : 1700;
+const P = [];
+for (let i = 0; i < N; i++) P.push({x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: 0, vy: 0, tx: .5, ty: .5, hx: Math.random(), hy: Math.random(), t: Math.random() * 6.28, a: Math.random() < .12});
+function resize(){
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  function size(){
-    w = c.clientWidth; h = c.clientHeight; c.width = w*dpr; c.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    const n = Math.min(110, Math.floor(w*h/14000));
-    pts = Array.from({length:n}, () => ({x:Math.random()*w, y:Math.random()*h, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*1.6+.6, g:Math.random()<.15}));
-  }
-  function frame(){
-    ctx.clearRect(0,0,w,h);
-    for (const p of pts){
-      p.x += p.vx; p.y += p.vy;
-      if (p.x<0||p.x>w) p.vx*=-1;
-      if (p.y<0||p.y>h) p.vy*=-1;
-      const dx = p.x-mouse.x, dy = p.y-mouse.y, d = Math.hypot(dx,dy);
-      if (d < 140 && d > 0){ p.x += dx/d*.8; p.y += dy/d*.8; }
-    }
-    for (let i=0;i<pts.length;i++){
-      const a = pts[i];
-      for (let j=i+1;j<pts.length;j++){
-        const b = pts[j], d = Math.hypot(a.x-b.x, a.y-b.y);
-        if (d < 130){ ctx.strokeStyle = `rgba(212,178,106,${(1-d/130)*.22})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
-      }
-      const md = Math.hypot(a.x-mouse.x, a.y-mouse.y);
-      if (md < 200){ ctx.strokeStyle = `rgba(94,230,255,${(1-md/200)*.35})`; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); }
-      ctx.fillStyle = a.g ? 'rgba(94,230,255,.9)' : 'rgba(241,220,164,.75)';
-      ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,Math.PI*2); ctx.fill();
-    }
-    if (!reduce) requestAnimationFrame(frame);
-  }
-  addEventListener('resize', size);
-  const hero = c.parentElement;
-  hero.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); mouse.x = e.clientX-r.left; mouse.y = e.clientY-r.top; });
-  hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
-  size(); frame();
-})();
-
-/* ---------- Texto digitado ---------- */
-(function(){
-  const el = document.getElementById('typed');
-  const phrases = ['Prevenir riscos.', 'Orientar decisões.', 'Resolver conflitos.', 'Proteger o negócio.'];
-  if (reduce){ el.textContent = phrases.join(' '); return; }
-  let i = 0, j = 0, del = false;
-  (function tick(){
-    const p = phrases[i];
-    el.textContent = p.slice(0, j);
-    if (!del && j === p.length){ del = true; return setTimeout(tick, 1800); }
-    if (del && j === 0){ del = false; i = (i+1) % phrases.length; }
-    j += del ? -1 : 1;
-    setTimeout(tick, del ? 25 : 60);
-  })();
-})();
-
-/* ---------- Nav, progresso, brilho do cursor ---------- */
-const nav = document.getElementById('nav'), prog = document.getElementById('progress'), glow = document.getElementById('glow');
-addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', scrollY > 30);
-  prog.style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight) * 100) + '%';
-}, {passive:true});
-if (matchMedia('(pointer:fine)').matches && !reduce){
-  addEventListener('mousemove', e => { glow.style.opacity = 1; glow.style.left = e.clientX+'px'; glow.style.top = e.clientY+'px'; });
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-document.getElementById('menuToggle').onclick = () => nav.classList.toggle('open');
-document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+resize();
+addEventListener('resize', resize);
 
-/* link ativo no menu */
-const links = [...document.querySelectorAll('.nav-links a')];
-const navIO = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+e.target.id));
-}), {rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('main section[id]').forEach(s => navIO.observe(s));
-
-/* ---------- Revelar ao rolar + contadores ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add('in'); io.unobserve(e.target);
-  e.target.querySelectorAll('[data-count]').forEach(n => {
-    const end = +n.dataset.count, t0 = performance.now(), dur = 1800;
-    (function step(t){ const k = Math.min(1,(t-t0)/dur), v = 1-Math.pow(1-k,3); n.textContent = Math.round(end*v); if (k<1) requestAnimationFrame(step); })(t0);
-  });
-}), {threshold:.15});
-document.querySelectorAll('.reveal, .motto').forEach(el => io.observe(el));
-
-/* ---------- Cartão 3D ---------- */
-const card = document.getElementById('tiltCard');
-if (!reduce && matchMedia('(pointer:fine)').matches){
-  card.addEventListener('mousemove', e => { const r = card.getBoundingClientRect(), x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
-    card.style.transform = `perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`; });
-  card.addEventListener('mouseleave', () => card.style.transform = '');
+let shape = '', pts = null, stage = null, alpha = 0, alphaT = 1;
+const box = {x: W * .6, y: H * .2, s: 300};
+function setShape(name, st){
+  if (st) stage = st;
+  if (name === shape) return;
+  shape = name;
+  if (name === 'none' || name === 'net'){ pts = null; alphaT = name === 'none' ? .2 : .55; return; }
+  pts = sample(name); alphaT = 1;
+  for (const p of P){ const q = pts[(Math.random() * pts.length) | 0]; p.tx = q[0]; p.ty = q[1]; }
 }
 
-/* ---------- Cards de serviço ---------- */
-document.querySelectorAll('.svc').forEach(s => {
-  s.addEventListener('mousemove', e => { const r = s.getBoundingClientRect(); s.style.setProperty('--mx', (e.clientX-r.left)+'px'); s.style.setProperty('--my', (e.clientY-r.top)+'px'); });
-  s.addEventListener('click', () => s.classList.toggle('open'));
-});
-/* abre e destaca o card quando a URL tem #serv-... (ex.: #serv-lgpd) */
-function openFromHash(){
-  const t = location.hash.startsWith('#serv-') && document.querySelector(location.hash);
-  if (t){ t.classList.add('open','target','in'); setTimeout(() => t.classList.remove('target'), 2500); }
+const mouse = {x: -9999, y: -9999};
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, {passive: true});
+document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+
+let colFg = '#ffffff', colAcc = '#e0115f', frame = 0, vel = 0, lastY = scrollY;
+function readColors(){
+  const cs = getComputedStyle(document.body);
+  colFg = cs.color;
+  colAcc = cs.getPropertyValue('--acc').trim() || colAcc;
 }
-addEventListener('hashchange', openFromHash); openFromHash();
 
-/* ---------- Duas frentes ---------- */
-(function(){
-  const texts = [
-    'Preventiva, para prevenir e reduzir riscos, com políticas internas, contratos e decisões tomadas com suporte jurídico.',
-    'Contenciosa, para defender e proteger direitos da empresa nas demandas judiciais, com estratégia e segurança jurídica.'
-  ];
-  const btns = document.querySelectorAll('#switch button'), knob = document.getElementById('knob'), p = document.querySelector('#frontText p'), box = document.getElementById('frontText');
-  function set(i){
-    btns.forEach((b,k) => b.classList.toggle('on', k === i));
-    knob.style.left = btns[i].offsetLeft + 'px'; knob.style.width = btns[i].offsetWidth + 'px';
-    box.style.opacity = 0; setTimeout(() => { p.textContent = texts[i]; box.style.opacity = 1; }, 200);
+function draw(){
+  frame++;
+  if (frame % 10 === 0) readColors();
+  if (stage){
+    const r = stage.getBoundingClientRect(), s = Math.min(r.width, r.height) * .92;
+    const k = motion.matches ? .2 : 1;
+    box.x += (r.left + (r.width - s) / 2 - box.x) * k;
+    box.y += (r.top + (r.height - s) / 2 - box.y) * k;
+    box.s += (s - box.s) * k;
   }
-  btns.forEach((b,i) => b.onclick = () => set(i));
-  addEventListener('resize', () => set([...btns].findIndex(b => b.classList.contains('on'))));
-  requestAnimationFrame(() => set(0));
-})();
+  alpha += (alphaT - alpha) * .06;
+  ctx.clearRect(0, 0, W, H);
+  const still = !motion.matches, R = 110, R2 = R * R;
+  for (const p of P){
+    let tx, ty;
+    if (pts){ tx = box.x + p.tx * box.s; ty = box.y + p.ty * box.s; }
+    else { p.t += .004; tx = (p.hx + Math.sin(p.t) * .02) * W; ty = (p.hy + Math.cos(p.t * 1.3) * .02) * H; }
+    if (still){ p.x = tx; p.y = ty; continue; }
+    p.vx = p.vx * .84 + (tx - p.x) * .018;
+    p.vy = p.vy * .84 + (ty - p.y) * .018 - vel * .02;
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+    if (d2 < R2 && d2 > 1){ const d = Math.sqrt(d2), f = (1 - d / R) * 3.2; p.vx += dx / d * f; p.vy += dy / d * f; }
+    p.x += p.vx; p.y += p.vy;
+  }
+  ctx.globalAlpha = alpha * .9; ctx.fillStyle = colFg;
+  for (const p of P) if (!p.a) ctx.fillRect(p.x, p.y, 1.7, 1.7);
+  ctx.globalAlpha = alpha; ctx.fillStyle = colAcc;
+  for (const p of P) if (p.a) ctx.fillRect(p.x - .3, p.y - .3, 2.3, 2.3);
+}
 
-/* ---------- FAQ ---------- */
-document.querySelectorAll('.faq-item').forEach(it => {
-  it.querySelector('.faq-q').onclick = () => {
-    const a = it.querySelector('.faq-a'), open = it.classList.toggle('open');
-    a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+/* ---------- rolagem ---------- */
+const tones = [...document.querySelectorAll('[data-tone]')].filter(el => el !== document.body);
+const shapers = [...document.querySelectorAll('main [data-shape]')].filter(el => !el.classList.contains('panel'));
+const topBar = $('top');
+const sections = [...document.querySelectorAll('main [data-label]')];
+$('rail').innerHTML = sections.map(s => '<li><a href="#' + s.id + '"><span>' + s.dataset.label + '</span><i></i></a></li>').join('');
+const railLinks = [...document.querySelectorAll('#rail a')];
+
+/* manifesto em palavras (o texto continua no HTML) */
+const wordsEl = $('words');
+wordsEl.innerHTML = [...wordsEl.childNodes].map(n => {
+  const hi = n.nodeName === 'EM';
+  return n.textContent.split(/(\s+)/).map(w => w.trim() ? '<span class="w' + (hi ? ' hi' : '') + '">' + w + '</span>' : w).join('');
+}).join('');
+const words = [...wordsEl.querySelectorAll('.w')];
+
+/* áreas horizontais */
+const hz = $('atuacao'), track = $('track'), panels = [...track.children], tabsEl = $('tabs');
+tabsEl.innerHTML = panels.map((p, i) => '<button id="tab' + i + '" data-i="' + i + '">' + p.dataset.name + '</button>').join('');
+const tabs = [...tabsEl.children];
+function hzScrollFor(i){
+  if (!wideQ.matches) return panels[i].getBoundingClientRect().top + scrollY - 80;
+  return hz.offsetTop + (hz.offsetHeight - innerHeight) * i / (panels.length - 1) + 2;
+}
+tabs.forEach(b => b.onclick = () => scrollTo({top: hzScrollFor(+b.dataset.i), behavior: motion.matches ? 'smooth' : 'auto'}));
+
+const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight), 0, 1); };
+const inMid = (el, cy) => { const r = el.getBoundingClientRect(); return r.top <= cy && r.bottom > cy; };
+
+const manifesto = $('manifesto'), frentes = $('frentes'), f0 = $('f0'), f1 = $('f1'), steps = $('steps'), stepEls = [...steps.children], marq = $('marq').firstElementChild, heroCopy = $('heroCopy'), meter = $('meter');
+let mx = 0, hzIndex = -1;
+const setTab = k => { if (k !== hzIndex){ hzIndex = k; tabs.forEach((t, j) => t.classList.toggle('on', j === k)); } };
+
+function onFrame(){
+  const y = scrollY, cy = innerHeight / 2, wide = innerWidth >= 900, mv = motion.matches;
+  vel = vel * .85 + (y - lastY) * .15; lastY = y;
+
+  for (const el of tones) if (inMid(el, cy)){ if (document.body.dataset.tone !== el.dataset.tone) document.body.dataset.tone = el.dataset.tone; break; }
+
+  topBar.classList.toggle('solid', y > 40);
+  if (Math.abs(vel) > 1) topBar.classList.toggle('hide', vel > 0 && y > 300);
+
+  let active = null;
+  if (wideQ.matches){
+    const p = prog(hz), n = panels.length, idx = Math.round(p * (n - 1));
+    track.style.transform = 'translate3d(' + (-p * (n - 1) * 100 / n) + '%,0,0)';
+    meter.style.width = (p * 100) + '%';
+    setTab(idx);
+    if (inMid(hz, cy)) active = panels[idx];
+  } else {
+    panels.forEach((pn, k) => { if (inMid(pn, cy)){ active = pn; setTab(k); } });
+  }
+
+  if (mv && wide){
+    const lit = Math.floor(prog(manifesto) * words.length * 1.25);
+    words.forEach((w, i) => w.classList.toggle('on', i < lit));
+  } else words.forEach(w => w.classList.add('on'));
+
+  const second = wide && mv && prog(frentes) > .5;
+  f0.classList.toggle('on', !second || !wide); f1.classList.toggle('on', second || !wide || !mv);
+  frentes.dataset.shape = second ? 'doc' : 'shield';
+
+  {
+    const r = steps.getBoundingClientRect(), p = clamp((innerHeight * .85 - r.top) / (innerHeight * .5), 0, 1);
+    steps.style.setProperty('--p', p);
+    stepEls.forEach((s, i) => s.classList.toggle('on', p >= i / (stepEls.length - 1) - .02));
+  }
+
+  if (!active) for (const el of shapers) if (inMid(el, cy)){ active = el; break; }
+  if (active) setShape(active.dataset.shape, active.querySelector('.stage'));
+
+  let cur = null;
+  for (const s of sections) if (s.getBoundingClientRect().top <= cy) cur = s;
+  railLinks.forEach(a => a.classList.toggle('on', !!cur && a.getAttribute('href') === '#' + cur.id));
+
+  if (mv){
+    mx -= .6 + Math.abs(vel) * .25;
+    const half = marq.scrollWidth / 2;
+    if (half && mx < -half) mx += half;
+    marq.style.transform = 'translate3d(' + mx + 'px,0,0) skewX(' + clamp(-vel * .15, -8, 8) + 'deg)';
+    heroCopy.style.transform = 'translate3d(0,' + (y * .25) + 'px,0)';
+    heroCopy.style.opacity = clamp(1 - y / (innerHeight * .9), 0, 1);
+  }
+
+  draw();
+  requestAnimationFrame(onFrame);
+}
+
+/* duplica a faixa para o loop contínuo */
+marq.innerHTML += marq.innerHTML;
+
+/* NG e 30 dependem da fonte carregada */
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { delete cache.ng; delete cache.thirty; shape = ''; });
+readColors();
+requestAnimationFrame(onFrame);
+
+/* abre direto em uma área, ex.: #serv-lgpd */
+function fromHash(){
+  const i = panels.findIndex(p => '#' + p.id === location.hash);
+  if (i < 0) return;
+  setTimeout(() => {
+    scrollTo({top: hzScrollFor(i), behavior: 'auto'});
+    panels[i].classList.add('hl');
+    setTimeout(() => panels[i].classList.remove('hl'), 2500);
+  }, 60);
+}
+addEventListener('hashchange', fromHash);
+addEventListener('load', fromHash);
+
+/* ---------- cursor e botões magnéticos ---------- */
+if (fine && motion.matches){
+  document.documentElement.classList.add('has-cursor');
+  const cur = $('cur'), ring = cur.querySelector('.ring'), dot = cur.querySelector('.dot'), lab = $('curLab');
+  let rx = innerWidth / 2, ry = innerHeight / 2;
+  const loop = () => {
+    rx += (mouse.x - rx) * .18; ry += (mouse.y - ry) * .18;
+    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+    dot.style.transform = 'translate(' + mouse.x + 'px,' + mouse.y + 'px)';
+    requestAnimationFrame(loop);
   };
-});
-
-/* ---------- Diagnóstico de risco trabalhista ---------- */
-(function(){
-  const Q = [
-    {a:'Atuação preventiva', q:'A empresa possui políticas internas escritas e divulgadas aos colaboradores?', r:'Formalizar políticas e regulamento interno.'},
-    {a:'Atuação preventiva', q:'Os contratos de trabalho foram revisados à luz da legislação atual?', r:'Revisar os modelos de contrato de trabalho.'},
-    {a:'Atuação preventiva', q:'O controle de jornada (ponto, horas extras e banco de horas) é registrado e conferido com regularidade?', r:'Estruturar e auditar o controle de jornada.'},
-    {a:'LGPD trabalhista', q:'Os dados pessoais dos colaboradores (documentos, saúde, biometria) são tratados conforme a LGPD?', r:'Mapear o tratamento de dados dos colaboradores.'},
-    {a:'LGPD trabalhista', q:'O contrato individual de trabalho contém cláusulas sobre proteção de dados?', r:'Incluir cláusulas de LGPD no contrato de trabalho.'},
-    {a:'Compliance trabalhista', q:'Existe um programa de compliance trabalhista ou código de conduta?', r:'Implantar programa de compliance trabalhista.'},
-    {a:'Compliance trabalhista', q:'Há canal de denúncias e procedimento para apurar casos de assédio?', r:'Criar canal de denúncias e fluxo de apuração.'},
-    {a:'Treinamento e cursos', q:'Lideranças e RH recebem treinamentos periódicos sobre relações de trabalho?', r:'Capacitar lideranças e equipe de RH.'}
-  ];
-  const $ = id => document.getElementById(id);
-  let i = 0, ans = [];
-  const LEN = 267;
-
-  function show(){
-    const t = $('qText');
-    t.classList.add('out');
-    setTimeout(() => {
-      $('qArea').textContent = '// ' + Q[i].a;
-      t.textContent = Q[i].q; t.classList.remove('out');
-    }, 200);
-    $('qCount').textContent = `PERGUNTA ${i+1} / ${Q.length}`;
-    const pct = Math.round(ans.length / Q.length * 100);
-    $('qPct').textContent = pct + '%'; $('qBar').style.width = pct + '%';
-    $('qBack').disabled = i === 0;
-  }
-  function gauge(v){
-    $('gVal').style.strokeDashoffset = LEN - LEN * v;
-    const start = +($('gNum').dataset.v || 0), end = Math.round(v*100), t0 = performance.now();
-    (function step(t){ const k = Math.min(1,(t-t0)/1200), e = 1-Math.pow(1-k,3); $('gNum').textContent = Math.round(start+(end-start)*e); if (k<1) requestAnimationFrame(step); })(t0);
-    $('gNum').dataset.v = end;
-  }
-  function finish(){
-    const score = ans.reduce((s,v) => s+v, 0) / Q.length;
-    gauge(score);
-    const lvl = score < .3 ? ['Exposição baixa','#3ddc97'] : score < .6 ? ['Exposição moderada','#d4b26a'] : ['Exposição elevada','#ff6b6b'];
-    $('gLabel').textContent = lvl[0]; $('gLabel').style.color = lvl[1];
-    const pend = Q.filter((q,k) => ans[k] > 0);
-    $('recs').innerHTML = pend.length
-      ? pend.map((q,k) => `<div class="rec" style="animation-delay:${k*.08}s"><div>${q.r}<br><small style="color:var(--muted);font-family:var(--mono);font-size:11px">${q.a.toUpperCase()}</small></div></div>`).join('')
-      : '<div class="rec ok">Boas práticas implementadas. Mantenha o acompanhamento preventivo.</div>';
-    $('qText').textContent = 'Diagnóstico concluído. Veja os pontos de atenção ao lado.';
-    $('qArea').textContent = '// resultado';
-    $('qCount').textContent = 'CONCLUÍDO'; $('qPct').textContent = '100%'; $('qBar').style.width = '100%';
-    document.querySelectorAll('.ans').forEach(b => b.disabled = true);
-    const cta = $('diagCta'); cta.style.display = 'inline-flex';
-    cta.href = wa(`Olá, Dra. Noemia! Fiz o diagnóstico de risco trabalhista no site e o resultado foi: ${lvl[0]} (${Math.round(score*100)}%). Gostaria de conversar sobre os pontos de atenção.`);
-  }
-  document.querySelectorAll('.ans').forEach(b => b.onclick = () => {
-    ans[i] = +b.dataset.v; ans.length = i+1;
-    gauge(ans.reduce((s,v) => s+v, 0) / Q.length);
-    $('gLabel').textContent = 'calculando…';
-    if (++i >= Q.length) finish(); else show();
+  loop();
+  document.addEventListener('pointerover', e => {
+    const t = e.target.closest('a,button,summary,.panel');
+    const isPanel = !!t && t.classList.contains('panel');
+    cur.classList.toggle('big', !!t && !isPanel);
+    const label = isPanel && wideQ.matches ? 'Role' : '';
+    cur.classList.toggle('lab', !!label);
+    lab.textContent = label;
   });
-  $('qBack').onclick = () => { if (i > 0){ i--; ans.length = i; gauge(ans.reduce((s,v)=>s+v,0)/Q.length); show(); } };
-  $('qReset').onclick = () => {
-    i = 0; ans = []; gauge(0); $('gNum').textContent = '–';
-    $('gLabel').textContent = 'aguardando respostas'; $('gLabel').style.color = 'var(--muted)';
-    $('recs').innerHTML = '<p class="diag-idle">Ao final, você verá os pontos de atenção e as áreas de atuação relacionadas.</p>';
-    $('diagCta').style.display = 'none';
-    document.querySelectorAll('.ans').forEach(b => b.disabled = false);
-    show();
-  };
+  document.querySelectorAll('.mag').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * .25 + 'px,' + (e.clientY - r.top - r.height / 2) * .35 + 'px)'; });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+}
+
+/* ---------- menu móvel ---------- */
+const sheet = $('sheet');
+$('burger').onclick = () => sheet.classList.add('open');
+$('sheetX').onclick = () => sheet.classList.remove('open');
+sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sheet.classList.remove('open')));
+
+/* ---------- diagnóstico ---------- */
+const Q = [
+  {a: 'Atuação preventiva', q: 'A empresa possui políticas internas escritas e divulgadas aos colaboradores?', r: 'Formalizar políticas e regulamento interno.'},
+  {a: 'Atuação preventiva', q: 'Os contratos de trabalho foram revisados à luz da legislação atual?', r: 'Revisar os modelos de contrato de trabalho.'},
+  {a: 'Atuação preventiva', q: 'O controle de jornada (ponto, horas extras e banco de horas) é registrado e conferido com regularidade?', r: 'Estruturar e auditar o controle de jornada.'},
+  {a: 'LGPD trabalhista', q: 'Os dados pessoais dos colaboradores (documentos, saúde, biometria) são tratados conforme a LGPD?', r: 'Mapear o tratamento de dados dos colaboradores.'},
+  {a: 'LGPD trabalhista', q: 'O contrato individual de trabalho contém cláusulas sobre proteção de dados?', r: 'Incluir cláusulas de LGPD no contrato de trabalho.'},
+  {a: 'Compliance trabalhista', q: 'Existe um programa de compliance trabalhista ou código de conduta?', r: 'Implantar programa de compliance trabalhista.'},
+  {a: 'Compliance trabalhista', q: 'Há canal de denúncias e procedimento para apurar casos de assédio?', r: 'Criar canal de denúncias e fluxo de apuração.'},
+  {a: 'Treinamento e cursos', q: 'Lideranças e RH recebem treinamentos periódicos sobre relações de trabalho?', r: 'Capacitar lideranças e equipe de RH.'}
+];
+let qi = 0, ans = [];
+const LEN = 267, ansBtns = [...document.querySelectorAll('.ans')];
+const sum = () => ans.reduce((s, v) => s + v, 0) / Q.length;
+function gauge(v){
+  $('gVal').style.strokeDashoffset = LEN - LEN * v;
+  const el = $('gNum'), start = +(el.dataset.v || 0), end = Math.round(v * 100), t0 = performance.now();
+  el.dataset.v = end;
+  const step = t => { const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(start + (end - start) * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function show(){
+  const t = $('qText');
+  t.classList.add('out');
+  setTimeout(() => { $('qArea').textContent = Q[qi].a; t.textContent = Q[qi].q; t.classList.remove('out'); }, 180);
+  $('qCount').textContent = 'Pergunta ' + (qi + 1) + ' de ' + Q.length;
+  const pct = Math.round(ans.length / Q.length * 100);
+  $('qPct').textContent = pct + '%'; $('qBar').style.width = pct + '%';
+  $('qBack').disabled = qi === 0;
+}
+function finish(){
+  const s = sum();
+  gauge(s);
+  const lvl = s < .3 ? 'Exposição baixa' : s < .6 ? 'Exposição moderada' : 'Exposição elevada';
+  $('gLab').textContent = lvl;
+  const pend = Q.filter((q, k) => ans[k] > 0);
+  $('recs').innerHTML = pend.length
+    ? pend.map((q, k) => '<div class="rec" style="animation-delay:' + k * .07 + 's"><div>' + q.r + '<small>' + q.a + '</small></div></div>').join('')
+    : '<div class="rec ok">Boas práticas implementadas. Mantenha o acompanhamento preventivo.</div>';
+  setTimeout(() => { $('qText').textContent = 'Diagnóstico concluído. Veja os pontos de atenção ao lado.'; $('qArea').textContent = 'Resultado'; }, 200);
+  $('qCount').textContent = 'Concluído'; $('qPct').textContent = '100%'; $('qBar').style.width = '100%';
+  ansBtns.forEach(b => b.disabled = true);
+  const cta = $('diagCta');
+  cta.style.display = 'inline-flex';
+  cta.href = wa('Olá, Dra. Noemia! Fiz o diagnóstico de risco trabalhista no site e o resultado foi: ' + lvl + ' (' + Math.round(s * 100) + '%). Gostaria de conversar sobre os pontos de atenção.');
+}
+ansBtns.forEach(b => b.onclick = () => {
+  ans[qi] = +b.dataset.v; ans.length = qi + 1; gauge(sum());
+  $('gLab').textContent = 'Calculando…';
+  if (++qi >= Q.length) finish(); else show();
+});
+$('qBack').onclick = () => { if (qi > 0){ qi--; ans.length = qi; gauge(sum()); show(); } };
+$('qReset').onclick = () => {
+  qi = 0; ans = []; gauge(0); $('gLab').textContent = 'Responda para calcular';
+  $('recs').innerHTML = '<p class="idle">Ao final, você verá os pontos de atenção e as áreas de atuação relacionadas.</p>';
+  $('diagCta').style.display = 'none';
+  ansBtns.forEach(b => b.disabled = false);
   show();
-})();
+};
 
-/* ---------- Formulário → WhatsApp ---------- */
-document.getElementById('contactForm').addEventListener('submit', e => {
+/* ---------- formulário para WhatsApp ---------- */
+$('form').addEventListener('submit', e => {
   e.preventDefault();
-  const v = id => document.getElementById(id).value.trim();
-  const msg = `Olá, Dra. Noemia! Meu nome é ${v('cNome')}${v('cCargo') ? ', ' + v('cCargo') : ''}${v('cEmpresa') ? ', da empresa ' + v('cEmpresa') : ''}.\nAssunto: ${v('cArea')}\nTelefone: ${v('cTel')}\n\n${v('cMsg')}`;
+  const v = id => $(id).value.trim();
+  const msg = 'Olá, Dra. Noemia! Meu nome é ' + v('cNome') + (v('cCargo') ? ', ' + v('cCargo') : '') + (v('cEmpresa') ? ', da empresa ' + v('cEmpresa') : '') + '.\nAssunto: ' + v('cArea') + '\nTelefone: ' + v('cTel') + '\n\n' + v('cMsg');
   window.open(wa(msg), '_blank', 'noopener');
 });
+}
 </script>
 </body>
 </html>
