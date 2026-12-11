@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noemia Galduroz Advocacia | Advocacia Trabalhista Empresarial em Sorocaba e Votorantim</title>
+<meta name="description" content="Advocacia Trabalhista Empresarial em Sorocaba, Votorantim e região. Atuação preventiva, advocacia contenciosa, LGPD trabalhista, compliance trabalhista, treinamentos e cursos.">
+<meta name="theme-color" content="#070b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CONFIGURAÇÃO RÁPIDA: cores principais
+   ========================================================= */
+:root{
+  --bg:#070b14;
+  --bg-2:#0b1120;
+  --panel:rgba(255,255,255,.035);
+  --panel-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.14);
+  --text:#e9edf5;
+  --muted:#93a0b8;
+  --gold:#d4b26a;
+  --gold-2:#f1dca4;
+  --cyan:#5ee6ff;
+  --radius:20px;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg,canvas{display:block}
+::selection{background:var(--gold);color:#111}
+.container{width:min(1200px,92vw);margin-inline:auto}
+
+/* fundo: grade sutil + brilho */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);opacity:.5}
+.cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(212,178,106,.10),transparent 60%);transform:translate(-50%,-50%);transition:opacity .3s;opacity:0}
+main,header,footer{position:relative;z-index:2}
+
+/* barra de progresso */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;background:linear-gradient(90deg,var(--gold),var(--cyan))}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1200px,94vw);z-index:50;
+  display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 22px;border-radius:999px;
+  background:rgba(10,15,28,.55);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  border:1px solid var(--line);transition:background .3s,border-color .3s}
+.nav.scrolled{background:rgba(10,15,28,.85);border-color:var(--line-2)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);
+  font-family:var(--serif);font-size:22px;color:var(--gold);font-style:italic}
+.brand-name{font-family:var(--serif);font-size:20px;letter-spacing:.3px;line-height:1.1}
+.brand-name small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{font-size:14px;color:var(--muted);padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--panel-2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:500;font-size:14px;
+  cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .3s,background .3s;font-family:var(--sans)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#14110a;box-shadow:0 8px 30px -8px rgba(212,178,106,.6)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(212,178,106,.8)}
+.btn-ghost{border-color:var(--line-2);color:var(--text);background:var(--panel)}
+.btn-ghost:hover{border-color:var(--gold);transform:translateY(-2px)}
+.btn svg{width:16px;height:16px}
+.menu-toggle{display:none;background:none;border:1px solid var(--line-2);color:var(--text);width:42px;height:42px;border-radius:50%;cursor:pointer}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:140px 0 80px;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:200px;background:linear-gradient(transparent,var(--bg));z-index:1}
+.hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .9fr;gap:60px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold-2);padding:8px 14px;border-radius:999px;border:1px solid rgba(212,178,106,.3);background:rgba(212,178,106,.06)}
+.dot{width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-1px;margin:26px 0 24px}
+h1 em{font-style:italic;background:linear-gradient(120deg,var(--gold-2),var(--gold) 40%,#fff 60%,var(--gold));background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.typed-line{font-family:var(--mono);font-size:15px;color:var(--muted);min-height:26px;margin-bottom:34px}
+.typed-line b{color:var(--cyan);font-weight:400}
+.caret{display:inline-block;width:8px;height:17px;background:var(--cyan);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{font-size:18px;color:var(--muted);max-width:560px;margin-bottom:36px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+
+/* cartão "terminal" do hero */
+.hero-card{position:relative;border-radius:24px;padding:28px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  border:1px solid var(--line-2);backdrop-filter:blur(12px);box-shadow:0 40px 80px -30px rgba(0,0,0,.8);transform-style:preserve-3d;transition:transform .2s ease-out}
+.hero-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--gold) 80%,var(--cyan) 90%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.win-bar{display:flex;gap:7px;margin-bottom:22px}
+.win-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.win-bar i:nth-child(2){background:#febc2e}.win-bar i:nth-child(3){background:#28c840}
+.hc-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line-2);font-size:14px}
+.hc-row:last-of-type{border-bottom:0}
+.hc-row span:first-child{color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.5px}
+.hc-ok{color:#3ddc97;font-family:var(--mono);font-size:12px}
+.hc-foot{margin-top:18px;padding:16px;border-radius:14px;background:rgba(94,230,255,.06);border:1px solid rgba(94,230,255,.2);font-size:13px;color:#bfefff;display:flex;gap:12px;align-items:center}
+.hc-foot svg{flex:none;width:22px;height:22px;color:var(--cyan)}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint i{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;background:var(--bg-2)}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:marq 40s linear infinite}
+.marquee span{font-family:var(--serif);font-size:28px;font-style:italic;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:56px}
+.marquee span::after{content:"✦";font-style:normal;font-size:14px;color:var(--gold)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- SEÇÕES ---------- */
+section{padding:130px 0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.6vw,62px);line-height:1.05;letter-spacing:-.5px}
+h2 em{color:var(--gold);font-style:italic}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
+.section-head p{max-width:440px;color:var(--muted)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ---------- SOBRE ---------- */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--line-2);
+  background:radial-gradient(circle at 30% 20%,rgba(212,178,106,.25),transparent 55%),radial-gradient(circle at 80% 90%,rgba(94,230,255,.15),transparent 50%),#0d1426}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait .mono{position:absolute;inset:0;display:grid;place-items:center}
+.portrait .mono span{font-family:var(--serif);font-style:italic;font-size:170px;color:rgba(212,178,106,.85);line-height:1}
+.orbit{position:absolute;border:1px dashed rgba(212,178,106,.35);border-radius:50%;left:50%;top:50%;translate:-50% -50%;animation:rot 30s linear infinite}
+.orbit::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.o1{width:62%;aspect-ratio:1}.o2{width:88%;aspect-ratio:1;animation-duration:50s;animation-direction:reverse}
+@keyframes rot{to{rotate:360deg}}
+.badge-float{position:absolute;bottom:22px;left:22px;right:22px;padding:16px 18px;border-radius:16px;background:rgba(7,11,20,.7);backdrop-filter:blur(10px);border:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center}
+.badge-float b{font-family:var(--serif);font-size:22px;font-weight:500}
+.badge-float small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px}
+.about-text p{color:var(--muted);margin:20px 0;font-size:17px}
+.about-text p strong{color:var(--text);font-weight:500}
+.quote{font-family:var(--serif);font-size:26px;font-style:italic;line-height:1.35;border-left:2px solid var(--gold);padding-left:24px;margin:34px 0;color:var(--text)}
+.timeline{margin-top:40px;display:grid;gap:0}
+.tl{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.tl b{font-family:var(--mono);font-weight:400;color:var(--gold);font-size:13px}
+.tl span{color:var(--muted);font-size:15px}
+
+/* ---------- NÚMEROS ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+.stat{padding:40px 30px;border-right:1px solid var(--line);position:relative}
+.stat:last-child{border-right:0}
+.stat .num{font-family:var(--serif);font-size:64px;line-height:1;font-weight:500}
+.stat .num sup{font-size:28px;color:var(--gold);vertical-align:top;margin-left:2px}
+.stat p{font-size:14px;color:var(--muted);margin-top:10px}
+.stat .mini{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;display:block}
+
+/* ---------- SERVIÇOS ---------- */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{position:relative;padding:34px 30px 30px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);overflow:hidden;cursor:pointer;
+  transition:border-color .3s,transform .3s;scroll-margin-top:120px}
+.svc::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(212,178,106,.14),transparent 45%)}
+.svc:hover{border-color:rgba(212,178,106,.35);transform:translateY(-4px)}
+.svc:hover::before{opacity:1}
+.svc.target{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,178,106,.15)}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+.svc-icon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(212,178,106,.18),rgba(94,230,255,.06));border:1px solid rgba(212,178,106,.25)}
+.svc-icon svg{width:26px;height:26px;stroke:var(--gold-2);fill:none;stroke-width:1.5}
+.svc-num{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.svc h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;margin-bottom:12px}
+.svc p{font-size:15px;color:var(--muted)}
+.svc ul{list-style:none;margin-top:0;max-height:0;overflow:hidden;transition:max-height .5s ease,margin .5s}
+.svc.open ul{max-height:260px;margin-top:18px}
+.svc li{font-size:14px;padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px;color:#c8d0df}
+.svc li::before{content:"→";color:var(--gold)}
+.svc-more{margin-top:22px;font-family:var(--mono);font-size:12px;color:var(--gold);display:flex;align-items:center;gap:8px}
+.svc-more i{display:inline-block;transition:transform .3s;font-style:normal}
+.svc.open .svc-more i{transform:rotate(45deg)}
+.svc.feature{grid-column:span 2;background:linear-gradient(135deg,rgba(94,230,255,.06),rgba(212,178,106,.05));}
+.svc.feature .chip{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;padding:5px 10px;border-radius:999px;border:1px solid rgba(94,230,255,.4);color:var(--cyan);margin-bottom:12px}
+
+/* ---------- SIMULADOR ---------- */
+.sim{background:var(--bg-2);border-block:1px solid var(--line)}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{border-radius:24px;border:1px solid var(--line-2);background:var(--panel);padding:34px}
+.field{margin-bottom:20px}
+.field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line-2);background:rgba(0,0,0,.25);color:var(--text);
+  font-family:var(--sans);font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,178,106,.12)}
+.field select option{background:#0b1120}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.check{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer;margin-bottom:12px}
+.check input{accent-color:var(--gold);width:18px;height:18px}
+.result-total{font-family:var(--serif);font-size:clamp(44px,5vw,64px);font-weight:500;line-height:1;margin:8px 0 6px}
+.result-total small{font-size:22px;color:var(--gold)}
+.res-list{margin-top:26px}
+.res{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.res span:last-child{font-family:var(--mono);color:var(--text)}
+.res span:first-child{color:var(--muted)}
+.bar{grid-column:1/-1;height:4px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.disclaimer{margin-top:22px;font-size:12px;color:var(--muted);padding:14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px dashed var(--line-2)}
+
+/* ---------- PROCESSO ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.steps::before{content:"";position:absolute;top:30px;left:30px;right:30px;height:1px;background:var(--line-2)}
+.steps .line-fill{position:absolute;top:30px;left:30px;height:1px;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width 2s ease}
+.steps.in .line-fill{width:calc(100% - 60px)}
+.step{position:relative}
+.step-dot{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--gold);font-family:var(--mono);color:var(--gold);margin-bottom:26px;position:relative;z-index:1}
+.step h4{font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:8px}
+.step p{font-size:15px;color:var(--muted)}
+
+/* ---------- FAQ ---------- */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;color:var(--text);text-align:left;padding:26px 0;font-family:var(--serif);font-size:23px;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq-q .pm{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:transform .3s,border-color .3s;font-family:var(--sans);font-size:18px;color:var(--gold)}
+.faq-item.open .pm{transform:rotate(45deg);border-color:var(--gold)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.faq-a p{padding-bottom:26px;color:var(--muted);max-width:640px}
+
+/* ---------- CONTATO ---------- */
+.contact-wrap{border-radius:32px;border:1px solid var(--line-2);overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr;
+  background:radial-gradient(circle at 0% 0%,rgba(212,178,106,.15),transparent 50%),radial-gradient(circle at 100% 100%,rgba(94,230,255,.1),transparent 50%),var(--bg-2)}
+.contact-info{padding:56px}
+.contact-info h2{margin-bottom:20px}
+.contact-info>p{color:var(--muted);margin-bottom:36px}
+.c-item{display:flex;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.c-item svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.6;flex:none}
+.c-item small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.contact-form{padding:56px;background:rgba(0,0,0,.2);border-left:1px solid var(--line)}
+.form-note{font-size:12px;color:var(--muted);margin-top:14px}
+
+/* ---------- FOOTER ---------- */
+footer{padding:60px 0 40px;border-top:1px solid var(--line);margin-top:130px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.foot p{font-size:13px;color:var(--muted)}
+.big-sign{font-family:var(--serif);font-style:italic;font-size:clamp(60px,12vw,180px);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(212,178,106,.35);margin-bottom:40px;letter-spacing:-2px;white-space:nowrap;overflow:hidden}
+
+/* whatsapp flutuante */
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -5px rgba(37,211,102,.6);transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px;fill:#fff}
+.wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ring 2.2s infinite}
+@keyframes ring{to{transform:scale(1.6);opacity:0}}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width:980px){
+  .nav-links,.nav .btn{display:none}
+  .menu-toggle{display:grid;place-items:center}
+  .nav.open{border-radius:24px;flex-wrap:wrap}
+  .nav.open .nav-links{display:flex;flex-direction:column;width:100%;padding:12px 0 6px}
+  .hero .container,.about-grid,.sim-grid,.faq-grid,.contact-wrap{grid-template-columns:1fr}
+  .hero-card{max-width:520px}
+  .services{grid-template-columns:1fr 1fr}
+  .svc.feature{grid-column:span 2}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
+  .steps::before,.steps .line-fill{display:none}
+  .contact-form{border-left:0;border-top:1px solid var(--line)}
+  .about-grid{gap:50px}
+}
+@media (max-width:620px){
+  section{padding:90px 0}
+  .services,.steps{grid-template-columns:1fr}
+  .svc.feature{grid-column:auto}
+  .row2{grid-template-columns:1fr}
+  .contact-info,.contact-form,.panel{padding:28px}
+  .stat{padding:28px 20px}.stat .num{font-size:46px}
+  .portrait .mono span{font-size:120px}
+  .scroll-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ---------- DUAS FRENTES (alternador) ---------- */
+.fronts{margin-top:22px;border-radius:24px;border:1px solid var(--line-2);background:var(--panel);padding:34px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.switch{display:inline-flex;padding:5px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid var(--line-2);position:relative}
+.switch button{position:relative;z-index:1;background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding:12px 20px;cursor:pointer;transition:color .3s}
+.switch button.on{color:#14110a}
+.switch .knob{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:linear-gradient(135deg,var(--gold-2),var(--gold));transition:all .45s cubic-bezier(.3,1.4,.5,1)}
+.front-text h3{font-family:var(--serif);font-weight:500;font-size:30px;margin-bottom:6px}
+.front-text p{color:var(--muted)}
+.front-text{transition:opacity .3s}
+.motto{text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.4vw,44px);margin-top:80px;color:var(--gold-2)}
+.motto span{display:inline-block;opacity:.25;transition:opacity .6s}
+.motto.in span{opacity:1}
+.motto.in span:nth-child(2){transition-delay:.5s}.motto.in span:nth-child(3){transition-delay:1s}
+
+/* ---------- DIAGNÓSTICO ---------- */
+.diag-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:stretch}
+.q-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:14px}
+.q-track{height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:34px}
+.q-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width .5s ease}
+.q-area{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--cyan);text-transform:uppercase;margin-bottom:12px}
+.q-text{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.25;min-height:120px;transition:opacity .25s,transform .25s}
+.q-text.out{opacity:0;transform:translateX(-20px)}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.ans{padding:18px 14px;border-radius:14px;border:1px solid var(--line-2);background:rgba(0,0,0,.2);color:var(--text);font-family:var(--sans);font-size:15px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ans b{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--muted);letter-spacing:1px}
+.ans:hover{border-color:var(--gold);transform:translateY(-3px);background:rgba(212,178,106,.08)}
+.ans:disabled{opacity:.35;pointer-events:none}
+.q-nav{display:flex;justify-content:space-between;margin-top:26px}
+.linkbtn{background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:12px;cursor:pointer;letter-spacing:1px}
+.linkbtn:hover{color:var(--gold)}
+.linkbtn:disabled{opacity:.3;cursor:default}
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+.gauge{width:100%;max-width:300px}
+.gauge .g-bg{stroke:rgba(255,255,255,.07)}
+.gauge .g-val{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1),stroke .6s}
+.g-num{font-family:var(--serif);font-size:64px;line-height:1;margin-top:-70px}
+.g-num small{font-size:26px;color:var(--muted)}
+.g-label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-top:10px}
+.recs{width:100%;text-align:left;margin-top:26px}
+.rec{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;color:#c8d0df;opacity:0;transform:translateY(10px);animation:recIn .5s forwards}
+.rec::before{content:"!";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:#14110a;background:var(--gold)}
+.rec.ok::before{content:"✓";background:#3ddc97}
+@keyframes recIn{to{opacity:1;transform:none}}
+.diag-idle{color:var(--muted);font-size:15px;margin-top:16px}
+
+/* ---------- MAPA ---------- */
+.map{border-top:1px solid var(--line);height:240px;filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.9);opacity:.85}
+.map iframe{width:100%;height:100%;border:0}
+
+@media (max-width:980px){
+  .diag-grid,.fronts{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .answers{grid-template-columns:1fr}
+  .switch button{padding:10px 12px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="cursor-glow" id="glow"></div>
+
+<!-- =================== NAV =================== -->
+<header class="nav" id="nav">
+  <a href="#inicio" class="brand" aria-label="Início">
+    <div class="brand-mark">N</div>
+    <div class="brand-name">Noemia Galduroz<small>Advocacia</small></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#servicos">Área de Atuação</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#diagnostico">Diagnóstico</a></li>
+    <li><a href="#faq">Perguntas</a></li>
+    <li><a href="#contato">Localização</a></li>
+  </ul>
+  <a href="https://wa.me/5515996781958" target="_blank" rel="noopener" class="btn btn-gold">(15) 99678-1958
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 01-13.5 7.8L3 21l1.3-4.4A9 9 0 1121 12z"/></svg></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+</header>
+
+<main>
+<!-- =================== HERO =================== -->
+<section class="hero" id="inicio">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="container">
+    <div>
+      <span class="tag reveal"><i class="dot"></i> Sorocaba · Votorantim e região</span>
+      <h1 class="reveal d1">Advocacia Trabalhista <em>Empresarial.</em></h1>
+      <div class="typed-line reveal d2" aria-live="polite">&gt; <b id="typed"></b><span class="caret"></span></div>
+      <p class="lead reveal d2">Assessoria e consultoria de alto valor jurídico e estratégico para empresas, combinando a advocacia preventiva e a contenciosa.</p>
+      <div class="hero-cta reveal d3">
+        <a href="https://wa.me/5515996781958" target="_blank" rel="noopener" class="btn btn-gold">Falar com Noemia Galduroz
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#diagnostico" class="btn btn-ghost">Fazer diagnóstico de risco</a>
+      </div>
+    </div>
+
+    <div class="hero-card reveal d2" id="tiltCard">
+      <div class="win-bar"><i></i><i></i><i></i></div>
+      <div class="hc-row"><span>PREVENIR</span><span>Riscos trabalhistas</span></div>
+      <div class="hc-row"><span>ORIENTAR</span><span>Decisões da gestão</span></div>
+      <div class="hc-row"><span>RESOLVER</span><span>Conflitos e demandas</span></div>
+      <div class="hc-row"><span>PROTEGER</span><span class="hc-ok">● O negócio</span></div>
+      <div class="hc-foot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        30 anos de advocacia, docência e pesquisa no Direito do Trabalho.
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">ROLE<i></i></div>
+</section>
+
+<!-- =================== MARQUEE =================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Atuação preventiva</span><span>Advocacia contenciosa</span><span>LGPD trabalhista</span><span>Compliance trabalhista</span><span>Treinamentos e cursos</span><span>Políticas internas</span>
+    <span>Atuação preventiva</span><span>Advocacia contenciosa</span><span>LGPD trabalhista</span><span>Compliance trabalhista</span><span>Treinamentos e cursos</span><span>Políticas internas</span>
+  </div>
+</div>
+
+<!-- =================== SERVIÇOS =================== -->
+<section id="servicos">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">Áreas de atuação</div>
+        <h2 class="reveal d1">Advocacia Trabalhista<br><em>Empresarial.</em></h2>
+      </div>
+      <p class="reveal d2">O escritório está estruturado na assessoria e consultoria de alto valor jurídico e estratégico, combinando a advocacia preventiva e contenciosa.</p>
+    </div>
+
+    <div class="services">
+      <article class="svc reveal" id="serv-preventiva">
+        <div class="svc-top"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div><span class="svc-num">01</span></div>
+        <h3>Atuação preventiva empresarial</h3>
+        <p>Empresas com políticas internas e decisões preventivas, elaboradas com suporte jurídico, contribuem para a construção e/ou efetivação de cultura empresarial que evita riscos, conflitos interpessoais e demandas judiciais.</p>
+        <ul><li>Políticas e regulamentos internos</li><li>Revisão de contratos de trabalho</li><li>Orientação à gestão e ao RH</li><li>Prevenção de passivos trabalhistas</li></ul>
+        <div class="svc-more"><i>+</i> ver detalhes</div>
+      </article>
+      <article class="svc reveal d1" id="serv-contenciosa">
+        <div class="svc-top"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><span class="svc-num">02</span></div>
+        <h3>Advocacia contenciosa</h3>
+        <p>Na advocacia contenciosa, analisamos o caso e os riscos envolvidos, definindo a melhor condução processual para a defesa e proteção dos interesses empresariais.</p>
+        <ul><li>Defesa em reclamações trabalhistas</li><li>Análise de riscos do caso</li><li>Estratégia processual</li><li>Audiências e acordos</li></ul>
+        <div class="svc-more"><i>+</i> ver detalhes</div>
+      </article>
+      <article class="svc reveal d2" id="serv-compliance">
+        <div class="svc-top"><div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg></div><span class="svc-num">03</span></div>
+        <h3>Compliance trabalhista</h3>
+        <p>Elaboração ou revisão de Programas de Compliance Trabalhista, com o objetivo de prevenir riscos relacionados às práticas das relações trabalhistas.</p>
+        <ul><li>Programas de compliance</li><li>Códigos de conduta</li><li>Canais de denúncia e apuração</li><li>Revisão de práticas internas</li></ul>
+        <div class="svc-more"><i>+</i> ver detalhes</div>
+      </article>
+      <article class="svc feature reveal" id="serv-lgpd">
+        <div class="svc-top"><div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg></div><span class="svc-num">04</span></div>
+        <span class="chip">TECNOLOGIA &amp; DADOS</span>
+        <h3>LGPD em questões trabalhistas</h3>
+        <p>Análise e elaboração de políticas internas e do contrato individual de trabalho, adequando o tratamento de dados pessoais dos colaboradores à Lei Geral de Proteção de Dados.</p>
+        <ul><li>Políticas internas de privacidade</li><li>Cláusulas de LGPD no contrato de trabalho</li><li>Dados de saúde, biometria e imagem</li><li>Ciclo do colaborador: da seleção ao desligamento</li></ul>
+        <div class="svc-more"><i>+</i> ver detalhes</div>
+      </article>
+      <article class="svc reveal d1" id="serv-treinamento">
+        <div class="svc-top"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/></svg></div><span class="svc-num">05</span></div>
+        <h3>Treinamento e cursos</h3>
+        <p>Palestras e treinamentos para lideranças, gestores e RH sobre temas recorrentes do cotidiano trabalhista empresarial.</p>
+        <ul><li>Capacitação de lideranças</li><li>Treinamentos para RH</li><li>Palestras in company</li><li>Atualização legislativa</li></ul>
+        <div class="svc-more"><i>+</i> ver detalhes</div>
+      </article>
+    </div>
+
+    <div class="fronts reveal">
+      <div class="switch" id="switch">
+        <span class="knob" id="knob"></span>
+        <button class="on" data-f="0">Preventiva</button>
+        <button data-f="1">Contenciosa</button>
+      </div>
+      <div class="front-text" id="frontText">
+        <h3>Atuamos em duas frentes</h3>
+        <p></p>
+      </div>
+    </div>
+
+    <p class="motto" id="motto"><span>Conhecimento jurídico.</span> <span>Visão empresarial.</span> <span>Estratégia.</span></p>
+  </div>
+</section>
+
+<!-- =================== SOBRE =================== -->
+<section id="sobre" style="padding-top:40px">
+  <div class="container about-grid">
+    <div class="portrait reveal">
+      <!-- Para usar uma foto: troque o bloco .mono abaixo por <img src="foto.jpg" alt="Dra. Noemia Galduroz"> -->
+      <div class="orbit o1"></div><div class="orbit o2"></div>
+      <div class="mono"><span>NG</span></div>
+      <div class="badge-float">
+        <div><small>TÍTULO</small><b>Doutora em Direito</b></div>
+        <div style="text-align:right"><small>ADVOCACIA</small><b>30 anos</b></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="eyebrow reveal">Sobre</div>
+      <h2 class="reveal d1">Dra. Noemia <em>Galduroz.</em></h2>
+      <p class="reveal d2">Dra. Noemia Galduroz possui uma trajetória que concilia o exercício da <strong>advocacia</strong>, da <strong>docência</strong> e <strong>pesquisa</strong> no Direito do Trabalho.</p>
+      <p class="reveal d2">Como advogada e Doutora em Direito há trinta anos, atua como professora titular de Direito do Trabalho e Processual do Trabalho, além de proferir palestras com temas recorrentes do cotidiano trabalhista empresarial.</p>
+      <div class="timeline reveal d3">
+        <div class="tl"><b>Advocacia</b><span>Assessoria, consultoria e contencioso trabalhista para empresas</span></div>
+        <div class="tl"><b>Docência</b><span>Professora titular de Direito do Trabalho e Processual do Trabalho</span></div>
+        <div class="tl"><b>Pesquisa</b><span>Doutora em Direito, com produção acadêmica na área trabalhista</span></div>
+        <div class="tl"><b>Palestras</b><span>Temas recorrentes do cotidiano trabalhista empresarial</span></div>
+      </div>
+      <div class="hero-cta reveal d3" style="margin-top:34px">
+        <!-- Troque o link abaixo pelo perfil real do Instagram -->
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="btn btn-ghost">Seguir no Instagram
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== NÚMEROS =================== -->
+<div class="container reveal">
+  <div class="stats">
+    <div class="stat"><span class="mini">// trajetória</span><div class="num"><span data-count="30">0</span></div><p>anos de advocacia e doutorado em Direito</p></div>
+    <div class="stat"><span class="mini">// frentes</span><div class="num"><span data-count="2">0</span></div><p>preventiva e contenciosa</p></div>
+    <div class="stat"><span class="mini">// áreas</span><div class="num"><span data-count="5">0</span></div><p>áreas de atuação empresarial</p></div>
+    <div class="stat"><span class="mini">// foco</span><div class="num"><span data-count="100">0</span><sup>%</sup></div><p>dedicado ao Direito do Trabalho</p></div>
+  </div>
+</div>
+
+<!-- =================== DIAGNÓSTICO =================== -->
+<section class="sim" id="diagnostico" style="margin-top:130px">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">Ferramenta para empresas</div>
+        <h2 class="reveal d1">Diagnóstico de <em>risco trabalhista.</em></h2>
+      </div>
+      <p class="reveal d2">Responda 8 perguntas rápidas e veja um indicador do nível de exposição da sua empresa. As respostas ficam no seu navegador, nada é enviado.</p>
+    </div>
+    <div class="diag-grid">
+      <div class="panel reveal">
+        <div class="q-head"><span id="qCount">PERGUNTA 1 / 8</span><span id="qPct">0%</span></div>
+        <div class="q-track"><i id="qBar"></i></div>
+        <div class="q-area" id="qArea"></div>
+        <div class="q-text" id="qText"></div>
+        <div class="answers">
+          <button class="ans" data-v="0">Sim<b>IMPLEMENTADO</b></button>
+          <button class="ans" data-v="0.5">Em parte<b>PARCIAL</b></button>
+          <button class="ans" data-v="1">Não<b>INEXISTENTE</b></button>
+        </div>
+        <div class="q-nav"><button class="linkbtn" id="qBack" disabled>← VOLTAR</button><button class="linkbtn" id="qReset">RECOMEÇAR ↺</button></div>
+      </div>
+
+      <div class="panel reveal d1 gauge-wrap" aria-live="polite">
+        <div class="eyebrow" style="margin-bottom:20px">Índice de exposição</div>
+        <svg class="gauge" viewBox="0 0 200 110">
+          <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#3ddc97"/><stop offset=".5" stop-color="#d4b26a"/><stop offset="1" stop-color="#ff6b6b"/></linearGradient></defs>
+          <path class="g-bg" d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke-width="14" stroke-linecap="round"/>
+          <path class="g-val" id="gVal" d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="267" stroke-dashoffset="267"/>
+        </svg>
+        <div class="g-num"><span id="gNum">–</span><small>%</small></div>
+        <div class="g-label" id="gLabel" style="color:var(--muted)">aguardando respostas</div>
+        <div class="recs" id="recs"><p class="diag-idle">Ao final, você verá os pontos de atenção e as áreas de atuação relacionadas.</p></div>
+        <a class="btn btn-gold" id="diagCta" href="#" target="_blank" rel="noopener" style="margin-top:24px;display:none">Discutir resultado pelo WhatsApp</a>
+      </div>
+    </div>
+    <div class="disclaimer reveal" style="margin-top:22px">Ferramenta educativa e indicativa. Não constitui parecer jurídico nem substitui a análise individualizada da empresa.</div>
+  </div>
+</section>
+
+<!-- =================== PROCESSO =================== -->
+<section id="processo">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">Como trabalhamos</div>
+        <h2 class="reveal d1">Do diagnóstico<br>à <em>estratégia.</em></h2>
+      </div>
+    </div>
+    <div class="steps reveal" id="steps">
+      <div class="line-fill"></div>
+      <div class="step"><div class="step-dot">01</div><h4>Diagnóstico</h4><p>Entendimento da empresa, de suas práticas e dos riscos envolvidos.</p></div>
+      <div class="step"><div class="step-dot">02</div><h4>Estratégia</h4><p>Definição do melhor caminho, preventivo ou processual, com segurança jurídica.</p></div>
+      <div class="step"><div class="step-dot">03</div><h4>Execução</h4><p>Políticas, contratos, programas de compliance, treinamentos ou defesa judicial.</p></div>
+      <div class="step"><div class="step-dot">04</div><h4>Acompanhamento</h4><p>Suporte contínuo às decisões da gestão e atualização diante de mudanças legais.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FAQ =================== -->
+<section id="faq" style="padding-top:0">
+  <div class="container faq-grid">
+    <div>
+      <div class="eyebrow reveal">Perguntas frequentes</div>
+      <h2 class="reveal d1">Dúvidas comuns de <em>empresas.</em></h2>
+    </div>
+    <div class="reveal d2" id="faqList">
+      <div class="faq-item"><button class="faq-q">Por que investir em advocacia trabalhista preventiva?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Políticas internas, contratos bem redigidos e decisões tomadas com suporte jurídico ajudam a construir uma cultura empresarial que evita riscos, conflitos interpessoais e demandas judiciais.</p></div></div>
+      <div class="faq-item"><button class="faq-q">O que a LGPD exige da empresa em relação aos empregados?<span class="pm">+</span></button>
+        <div class="faq-a"><p>A empresa trata muitos dados dos colaboradores, como documentos, informações de saúde, biometria e imagem. A LGPD exige bases legais, transparência e segurança nesse tratamento, o que deve se refletir nas políticas internas e no contrato individual de trabalho.</p></div></div>
+      <div class="faq-item"><button class="faq-q">O que é um programa de compliance trabalhista?<span class="pm">+</span></button>
+        <div class="faq-a"><p>É um conjunto de regras, procedimentos e controles internos, como código de conduta, canais de denúncia e treinamentos, que orientam as práticas das relações de trabalho e reduzem riscos para a empresa.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Minha empresa recebeu uma reclamação trabalhista. E agora?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Os prazos processuais são curtos. O ideal é buscar orientação imediatamente para analisar o caso, os riscos envolvidos e definir a melhor condução da defesa.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Os treinamentos podem ser feitos na empresa?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Sim. Palestras e treinamentos podem ser direcionados a lideranças, gestores e RH, abordando os temas mais relevantes para a realidade da empresa.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CONTATO / LOCALIZAÇÃO =================== -->
+<section id="contato" style="padding-top:0;padding-bottom:0">
+  <div class="container">
+    <div class="contact-wrap reveal">
+      <div class="contact-info" style="padding-bottom:0">
+        <div class="eyebrow">Contato e localização</div>
+        <h2>Vamos conversar sobre a <em>sua empresa.</em></h2>
+        <p>Advocacia Trabalhista Empresarial em Sorocaba, Votorantim e região.</p>
+        <a class="c-item" href="https://wa.me/5515996781958" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-13.5 7.8L3 21l1.3-4.4A9 9 0 1121 12z"/></svg>
+          <div><small>WhatsApp</small>(15) 99678-1958</div></a>
+        <a class="c-item" href="https://www.google.com/maps/search/?api=1&query=R.+Agostinho+Gomes,+247,+Votorantim+-+SP,+18110-696" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><small>Endereço</small>R. Agostinho Gomes, 247 · Jardim Maria José<br>Votorantim - SP, 18110-696</div></a>
+        <div class="map" style="margin:24px -56px 0">
+          <iframe title="Mapa do escritório" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=R.+Agostinho+Gomes,+247,+Votorantim+-+SP,+18110-696&output=embed"></iframe>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="row2">
+          <div class="field"><label for="cNome">Nome</label><input id="cNome" required placeholder="Seu nome"></div>
+          <div class="field"><label for="cEmpresa">Empresa</label><input id="cEmpresa" placeholder="Razão social ou nome fantasia"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="cCargo">Cargo</label><input id="cCargo" placeholder="Ex.: Diretor(a), RH"></div>
+          <div class="field"><label for="cTel">Telefone</label><input id="cTel" required placeholder="(15) 00000-0000"></div>
+        </div>
+        <div class="field"><label for="cArea">Assunto</label>
+          <select id="cArea"><option>Atuação preventiva</option><option>Advocacia contenciosa</option><option>LGPD trabalhista</option><option>Compliance trabalhista</option><option>Treinamento e cursos</option><option>Outro</option></select></div>
+        <div class="field"><label for="cMsg">Mensagem</label><textarea id="cMsg" rows="4" placeholder="Conte brevemente a necessidade da empresa"></textarea></div>
+        <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center">Enviar pelo WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form-note">Os dados informados são usados apenas para retorno do contato, conforme a LGPD.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="big-sign">Noemia Galduroz</div>
+    <div class="foot">
+      <p>© <span id="year"></span> Noemia Galduroz Advocacia · Todos os direitos reservados.</p>
+      <p>Advocacia Trabalhista Empresarial em Sorocaba, Votorantim e região.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5515996781958" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.8 1.9 6.8L3 29l6.7-2.1a12.7 12.7 0 006.3 1.6c7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.2 1.3-3.9-.3-.4a10.4 10.4 0 01-1.6-5.6c0-5.8 4.7-10.5 10.5-10.5S26.5 9.9 26.5 15.7 21.8 26.2 16 26.2zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO: número do WhatsApp (55 + DDD + número)
+   ========================================================= */
+const WHATSAPP = '5515996781958';
+const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- Rede de dados animada (hero) ---------- */
+(function(){
+  const c = document.getElementById('net'), ctx = c.getContext('2d');
+  let w, h, pts = [], mouse = {x:-999, y:-999};
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  function size(){
+    w = c.clientWidth; h = c.clientHeight; c.width = w*dpr; c.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n = Math.min(110, Math.floor(w*h/14000));
+    pts = Array.from({length:n}, () => ({x:Math.random()*w, y:Math.random()*h, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*1.6+.6, g:Math.random()<.15}));
+  }
+  function frame(){
+    ctx.clearRect(0,0,w,h);
+    for (const p of pts){
+      p.x += p.vx; p.y += p.vy;
+      if (p.x<0||p.x>w) p.vx*=-1;
+      if (p.y<0||p.y>h) p.vy*=-1;
+      const dx = p.x-mouse.x, dy = p.y-mouse.y, d = Math.hypot(dx,dy);
+      if (d < 140 && d > 0){ p.x += dx/d*.8; p.y += dy/d*.8; }
+    }
+    for (let i=0;i<pts.length;i++){
+      const a = pts[i];
+      for (let j=i+1;j<pts.length;j++){
+        const b = pts[j], d = Math.hypot(a.x-b.x, a.y-b.y);
+        if (d < 130){ ctx.strokeStyle = `rgba(212,178,106,${(1-d/130)*.22})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+      }
+      const md = Math.hypot(a.x-mouse.x, a.y-mouse.y);
+      if (md < 200){ ctx.strokeStyle = `rgba(94,230,255,${(1-md/200)*.35})`; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); }
+      ctx.fillStyle = a.g ? 'rgba(94,230,255,.9)' : 'rgba(241,220,164,.75)';
+      ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,Math.PI*2); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  addEventListener('resize', size);
+  const hero = c.parentElement;
+  hero.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); mouse.x = e.clientX-r.left; mouse.y = e.clientY-r.top; });
+  hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
+  size(); frame();
+})();
+
+/* ---------- Texto digitado ---------- */
+(function(){
+  const el = document.getElementById('typed');
+  const phrases = ['Prevenir riscos.', 'Orientar decisões.', 'Resolver conflitos.', 'Proteger o negócio.'];
+  if (reduce){ el.textContent = phrases.join(' '); return; }
+  let i = 0, j = 0, del = false;
+  (function tick(){
+    const p = phrases[i];
+    el.textContent = p.slice(0, j);
+    if (!del && j === p.length){ del = true; return setTimeout(tick, 1800); }
+    if (del && j === 0){ del = false; i = (i+1) % phrases.length; }
+    j += del ? -1 : 1;
+    setTimeout(tick, del ? 25 : 60);
+  })();
+})();
+
+/* ---------- Nav, progresso, brilho do cursor ---------- */
+const nav = document.getElementById('nav'), prog = document.getElementById('progress'), glow = document.getElementById('glow');
+addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', scrollY > 30);
+  prog.style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight) * 100) + '%';
+}, {passive:true});
+if (matchMedia('(pointer:fine)').matches && !reduce){
+  addEventListener('mousemove', e => { glow.style.opacity = 1; glow.style.left = e.clientX+'px'; glow.style.top = e.clientY+'px'; });
+}
+document.getElementById('menuToggle').onclick = () => nav.classList.toggle('open');
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+/* link ativo no menu */
+const links = [...document.querySelectorAll('.nav-links a')];
+const navIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+e.target.id));
+}), {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s => navIO.observe(s));
+
+/* ---------- Revelar ao rolar + contadores ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(n => {
+    const end = +n.dataset.count, t0 = performance.now(), dur = 1800;
+    (function step(t){ const k = Math.min(1,(t-t0)/dur), v = 1-Math.pow(1-k,3); n.textContent = Math.round(end*v); if (k<1) requestAnimationFrame(step); })(t0);
+  });
+}), {threshold:.15});
+document.querySelectorAll('.reveal, .motto').forEach(el => io.observe(el));
+
+/* ---------- Cartão 3D ---------- */
+const card = document.getElementById('tiltCard');
+if (!reduce && matchMedia('(pointer:fine)').matches){
+  card.addEventListener('mousemove', e => { const r = card.getBoundingClientRect(), x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+    card.style.transform = `perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`; });
+  card.addEventListener('mouseleave', () => card.style.transform = '');
+}
+
+/* ---------- Cards de serviço ---------- */
+document.querySelectorAll('.svc').forEach(s => {
+  s.addEventListener('mousemove', e => { const r = s.getBoundingClientRect(); s.style.setProperty('--mx', (e.clientX-r.left)+'px'); s.style.setProperty('--my', (e.clientY-r.top)+'px'); });
+  s.addEventListener('click', () => s.classList.toggle('open'));
+});
+/* abre e destaca o card quando a URL tem #serv-... (ex.: #serv-lgpd) */
+function openFromHash(){
+  const t = location.hash.startsWith('#serv-') && document.querySelector(location.hash);
+  if (t){ t.classList.add('open','target','in'); setTimeout(() => t.classList.remove('target'), 2500); }
+}
+addEventListener('hashchange', openFromHash); openFromHash();
+
+/* ---------- Duas frentes ---------- */
+(function(){
+  const texts = [
+    'Preventiva, para prevenir e reduzir riscos, com políticas internas, contratos e decisões tomadas com suporte jurídico.',
+    'Contenciosa, para defender e proteger direitos da empresa nas demandas judiciais, com estratégia e segurança jurídica.'
+  ];
+  const btns = document.querySelectorAll('#switch button'), knob = document.getElementById('knob'), p = document.querySelector('#frontText p'), box = document.getElementById('frontText');
+  function set(i){
+    btns.forEach((b,k) => b.classList.toggle('on', k === i));
+    knob.style.left = btns[i].offsetLeft + 'px'; knob.style.width = btns[i].offsetWidth + 'px';
+    box.style.opacity = 0; setTimeout(() => { p.textContent = texts[i]; box.style.opacity = 1; }, 200);
+  }
+  btns.forEach((b,i) => b.onclick = () => set(i));
+  addEventListener('resize', () => set([...btns].findIndex(b => b.classList.contains('on'))));
+  requestAnimationFrame(() => set(0));
+})();
+
+/* ---------- FAQ ---------- */
+document.querySelectorAll('.faq-item').forEach(it => {
+  it.querySelector('.faq-q').onclick = () => {
+    const a = it.querySelector('.faq-a'), open = it.classList.toggle('open');
+    a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+  };
+});
+
+/* ---------- Diagnóstico de risco trabalhista ---------- */
+(function(){
+  const Q = [
+    {a:'Atuação preventiva', q:'A empresa possui políticas internas escritas e divulgadas aos colaboradores?', r:'Formalizar políticas e regulamento interno.'},
+    {a:'Atuação preventiva', q:'Os contratos de trabalho foram revisados à luz da legislação atual?', r:'Revisar os modelos de contrato de trabalho.'},
+    {a:'Atuação preventiva', q:'O controle de jornada (ponto, horas extras e banco de horas) é registrado e conferido com regularidade?', r:'Estruturar e auditar o controle de jornada.'},
+    {a:'LGPD trabalhista', q:'Os dados pessoais dos colaboradores (documentos, saúde, biometria) são tratados conforme a LGPD?', r:'Mapear o tratamento de dados dos colaboradores.'},
+    {a:'LGPD trabalhista', q:'O contrato individual de trabalho contém cláusulas sobre proteção de dados?', r:'Incluir cláusulas de LGPD no contrato de trabalho.'},
+    {a:'Compliance trabalhista', q:'Existe um programa de compliance trabalhista ou código de conduta?', r:'Implantar programa de compliance trabalhista.'},
+    {a:'Compliance trabalhista', q:'Há canal de denúncias e procedimento para apurar casos de assédio?', r:'Criar canal de denúncias e fluxo de apuração.'},
+    {a:'Treinamento e cursos', q:'Lideranças e RH recebem treinamentos periódicos sobre relações de trabalho?', r:'Capacitar lideranças e equipe de RH.'}
+  ];
+  const $ = id => document.getElementById(id);
+  let i = 0, ans = [];
+  const LEN = 267;
+
+  function show(){
+    const t = $('qText');
+    t.classList.add('out');
+    setTimeout(() => {
+      $('qArea').textContent = '// ' + Q[i].a;
+      t.textContent = Q[i].q; t.classList.remove('out');
+    }, 200);
+    $('qCount').textContent = `PERGUNTA ${i+1} / ${Q.length}`;
+    const pct = Math.round(ans.length / Q.length * 100);
+    $('qPct').textContent = pct + '%'; $('qBar').style.width = pct + '%';
+    $('qBack').disabled = i === 0;
+  }
+  function gauge(v){
+    $('gVal').style.strokeDashoffset = LEN - LEN * v;
+    const start = +($('gNum').dataset.v || 0), end = Math.round(v*100), t0 = performance.now();
+    (function step(t){ const k = Math.min(1,(t-t0)/1200), e = 1-Math.pow(1-k,3); $('gNum').textContent = Math.round(start+(end-start)*e); if (k<1) requestAnimationFrame(step); })(t0);
+    $('gNum').dataset.v = end;
+  }
+  function finish(){
+    const score = ans.reduce((s,v) => s+v, 0) / Q.length;
+    gauge(score);
+    const lvl = score < .3 ? ['Exposição baixa','#3ddc97'] : score < .6 ? ['Exposição moderada','#d4b26a'] : ['Exposição elevada','#ff6b6b'];
+    $('gLabel').textContent = lvl[0]; $('gLabel').style.color = lvl[1];
+    const pend = Q.filter((q,k) => ans[k] > 0);
+    $('recs').innerHTML = pend.length
+      ? pend.map((q,k) => `<div class="rec" style="animation-delay:${k*.08}s"><div>${q.r}<br><small style="color:var(--muted);font-family:var(--mono);font-size:11px">${q.a.toUpperCase()}</small></div></div>`).join('')
+      : '<div class="rec ok">Boas práticas implementadas. Mantenha o acompanhamento preventivo.</div>';
+    $('qText').textContent = 'Diagnóstico concluído. Veja os pontos de atenção ao lado.';
+    $('qArea').textContent = '// resultado';
+    $('qCount').textContent = 'CONCLUÍDO'; $('qPct').textContent = '100%'; $('qBar').style.width = '100%';
+    document.querySelectorAll('.ans').forEach(b => b.disabled = true);
+    const cta = $('diagCta'); cta.style.display = 'inline-flex';
+    cta.href = wa(`Olá, Dra. Noemia! Fiz o diagnóstico de risco trabalhista no site e o resultado foi: ${lvl[0]} (${Math.round(score*100)}%). Gostaria de conversar sobre os pontos de atenção.`);
+  }
+  document.querySelectorAll('.ans').forEach(b => b.onclick = () => {
+    ans[i] = +b.dataset.v; ans.length = i+1;
+    gauge(ans.reduce((s,v) => s+v, 0) / Q.length);
+    $('gLabel').textContent = 'calculando…';
+    if (++i >= Q.length) finish(); else show();
+  });
+  $('qBack').onclick = () => { if (i > 0){ i--; ans.length = i; gauge(ans.reduce((s,v)=>s+v,0)/Q.length); show(); } };
+  $('qReset').onclick = () => {
+    i = 0; ans = []; gauge(0); $('gNum').textContent = '–';
+    $('gLabel').textContent = 'aguardando respostas'; $('gLabel').style.color = 'var(--muted)';
+    $('recs').innerHTML = '<p class="diag-idle">Ao final, você verá os pontos de atenção e as áreas de atuação relacionadas.</p>';
+    $('diagCta').style.display = 'none';
+    document.querySelectorAll('.ans').forEach(b => b.disabled = false);
+    show();
+  };
+  show();
+})();
+
+/* ---------- Formulário → WhatsApp ---------- */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const msg = `Olá, Dra. Noemia! Meu nome é ${v('cNome')}${v('cCargo') ? ', ' + v('cCargo') : ''}${v('cEmpresa') ? ', da empresa ' + v('cEmpresa') : ''}.\nAssunto: ${v('cArea')}\nTelefone: ${v('cTel')}\n\n${v('cMsg')}`;
+  window.open(wa(msg), '_blank', 'noopener');
+});
+</script>
+</body>
+</html>
